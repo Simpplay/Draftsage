@@ -4,7 +4,7 @@ import './_setup.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { generateKeyPairSync, sign } from 'node:crypto'
-import { ENTRY, compareVersions, decideUpdate, fileUrl, manifestUrl, parseEnvelope, parseVersion, validatePayload } from '../../src/domain/update.js'
+import { ENTRY, compareVersions, decideUpdate, fileUrl, fileUrls, manifestUrl, manifestUrls, parseEnvelope, parseVersion, validatePayload } from '../../src/domain/update.js'
 import { byteLength, sha256Hex, verifySignature, verifyWithAny } from '../../src/infrastructure/update/crypto.js'
 import { createIdbStore } from '../../src/infrastructure/update/store.js'
 import { createFetchText } from '../../src/infrastructure/update/remote.js'
@@ -51,6 +51,11 @@ test('versiones: solo x.y.z estricto y comparación', () => {
 test('URLs: jsDelivr con el repo y la etiqueta vX.Y.Z', () => {
   assert.equal(manifestUrl(REPO), 'https://cdn.jsdelivr.net/gh/Simpplay/Draftsage/dist/manifest.json')
   assert.equal(fileUrl(REPO, '1.2.3', 'app.js'), 'https://cdn.jsdelivr.net/gh/Simpplay/Draftsage@v1.2.3/dist/app.js')
+})
+
+test('URLs: el manifiesto se mira también en GitHub raw (fresco) y el paquete tiene origen alternativo', () => {
+  assert.deepEqual(manifestUrls(REPO), ['https://raw.githubusercontent.com/Simpplay/Draftsage/main/dist/manifest.json', manifestUrl(REPO)])
+  assert.deepEqual(fileUrls(REPO, '1.2.3', 'app.js'), [fileUrl(REPO, '1.2.3', 'app.js'), 'https://raw.githubusercontent.com/Simpplay/Draftsage/v1.2.3/dist/app.js'])
 })
 
 test('sobre: exige payload texto y firma de 64 bytes en base64', () => {
@@ -147,7 +152,7 @@ test('updater: manifiesto firmado por otra clave, alterado o basura → rechazad
   const forged = await makeRelease(evil, '9.9.9')
   let r = makeUpdater({ key: good, remote: serve(forged) })
   assert.equal((await r.updater.check()).status, 'rejected'); assert.equal(r.store.m.size, 0)
-  assert.equal(r.calls.length, 1)                                     // ni siquiera pide el paquete
+  assert.ok(r.calls.every((u) => /manifest\.json$/.test(u)))        // ni siquiera pide el paquete
 
   const rel = await makeRelease(good, '1.0.1')
   const env = JSON.parse(rel.envelope); env.payload = env.payload.replace('1.0.1', '9.9.9')
@@ -229,6 +234,34 @@ test('updater: errores de red o de almacén nunca lanzan', async () => {
   assert.equal((await r.updater.check()).reason, 'almacén')
 })
 
+test('updater: gana la versión más alta que verifica (jsDelivr con caché vieja no esconde un release nuevo)', async () => {
+  const key = newKey()
+  const old = await makeRelease(key, '1.0.1'), neu = await makeRelease(key, '1.0.2')
+  const { updater } = makeUpdater({ key, remote: { [manifestUrl(REPO)]: old.envelope, [manifestUrls(REPO)[0]]: neu.envelope, [fileUrl(REPO, '1.0.2', ENTRY)]: neu.bundle } })
+  assert.deepEqual(await updater.check(), { status: 'downloaded', version: '1.0.2' })
+  // un origen con basura o falsificado no cuenta aunque el otro sea válido
+  const evil = await makeRelease(newKey(), '9.9.9')
+  const b = makeUpdater({ key, remote: { [manifestUrls(REPO)[0]]: evil.envelope, [manifestUrl(REPO)]: old.envelope, [fileUrl(REPO, '1.0.1', ENTRY)]: old.bundle } })
+  assert.equal((await b.updater.check()).version, '1.0.1')
+})
+
+test('updater: si jsDelivr no tiene el paquete lo pide a GitHub, siempre verificando el hash', async () => {
+  const key = newKey()
+  const rel = await makeRelease(key, '1.0.1')
+  const { updater } = makeUpdater({ key, remote: { [manifestUrl(REPO)]: rel.envelope, [fileUrls(REPO, '1.0.1', ENTRY)[1]]: rel.bundle } })
+  assert.equal((await updater.check()).status, 'downloaded')
+  const bad = makeUpdater({ key, remote: { [manifestUrl(REPO)]: rel.envelope, [fileUrl(REPO, '1.0.1', ENTRY)]: rel.bundle + 'x', [fileUrls(REPO, '1.0.1', ENTRY)[1]]: rel.bundle + 'y' } })
+  assert.equal((await bad.updater.check()).status, 'rejected')
+})
+
+test('updater: keep devuelve el paquete verificado aunque el almacén no guarde nada', async () => {
+  const key = newKey()
+  const rel = await makeRelease(key, '1.0.1')
+  const r = makeUpdater({ key, remote: serve(rel) }); r.store.put = async () => false
+  const out = await r.updater.check({ keep: true })
+  assert.equal(out.reason, 'almacén'); assert.deepEqual(out.bundle, { version: '1.0.1', source: rel.bundle })
+})
+
 // ---------- ajustes ----------
 test('ajustes de actualización: valores por defecto, saneado y persistencia', () => {
   DataStore.remove('draftsage/updates')
@@ -283,6 +316,39 @@ test('loader: sin versión descargada arranca la incluida (y comprueba después)
   assert.equal(await run(deps), 'packaged-started'); assert.deepEqual(t.imports, ['packaged']); assert.equal(t.timers.length, 1)
 })
 
+test('loader: sin versión guardada mira la red y arranca YA la versión nueva (el cliente borra su almacén al cerrarse)', async () => {
+  const { t, deps } = loaderDeps({ cached: null })
+  deps.updater.check = async (o) => ({ status: 'downloaded', version: '1.0.5', bundle: o?.keep ? { version: '1.0.5', source: 'NUEVO' } : undefined })
+  assert.equal(await run(deps), 'remote-started'); assert.deepEqual(t.imports, ['remote'])
+  assert.deepEqual({ v: window.draftsage.build().version, s: window.draftsage.build().source }, { v: '1.0.5', s: 'remote' })
+})
+
+test('loader: si la red no responde a tiempo en frío, arranca la incluida sin esperar más', async () => {
+  const { t, deps } = loaderDeps({ cached: null })
+  deps.updater.check = () => new Promise(() => {})                    // nunca responde
+  const t0 = Date.now()
+  assert.equal(await run(deps), 'packaged-started')
+  assert.ok(Date.now() - t0 < 8000); assert.deepEqual(t.imports, ['packaged'])
+})
+
+test('loader: un paquete recién descargado que no carga se marca defectuoso y se usa la incluida', async () => {
+  const { t, deps } = loaderDeps({ cached: null, remoteModule: new SyntaxError('boom') })
+  deps.updater.check = async () => ({ status: 'downloaded', version: '1.0.5', bundle: { version: '1.0.5', source: 'x' } })
+  assert.equal(await run(deps), 'packaged-started'); assert.deepEqual(t.markBad, ['1.0.5'])
+})
+
+test('loader: draftsage.checkUpdates() comprueba a petición y marca como pendiente una versión ya guardada pero no cargada', async () => {
+  const { t, deps } = loaderDeps({ cached: { version: '1.0.1', source: 'x' } })
+  let r = { status: 'skip', reason: 'same', version: '1.0.2' }
+  deps.updater.check = async () => r
+  await run(deps)
+  assert.equal(typeof window.draftsage.checkUpdates, 'function')
+  const out = await window.draftsage.checkUpdates()
+  assert.equal(out.pending, '1.0.2'); assert.deepEqual(t.events, [{ kind: 'downloaded', version: '1.0.2' }])
+  r = { status: 'skip', reason: 'same', version: '1.0.1' }              // ya es la que corre: no hay nada pendiente nuevo
+  assert.equal((await window.draftsage.checkUpdates()).status, 'skip')
+})
+
 test('loader: si la versión descargada no se puede cargar, usa la incluida y la marca defectuosa', async () => {
   const { t, deps } = loaderDeps({ cached: { version: '1.0.1', source: 'x' }, remoteModule: new SyntaxError('boom') })
   assert.equal(await run(deps), 'packaged-started')
@@ -320,5 +386,5 @@ test('loader: avisa una sola vez de cada versión descargada y del «hay que rei
   state.r = { status: 'skip', reason: 'loader-too-old', version: '3.0.0' }; await tick(); await tick()
   assert.deepEqual(t.events.at(-1), { kind: 'reinstall', version: '3.0.0' }); assert.equal(t.events.length, 3)
   assert.equal(window.draftsage.build().needsReinstall, true)
-  assert.equal(t.timers.at(-1).ms, 6 * 60 * 60 * 1000)               // se vuelve a programar
+  assert.equal(t.timers.at(-1).ms, 60 * 60 * 1000)                   // se vuelve a programar cada hora
 })

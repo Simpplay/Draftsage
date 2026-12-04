@@ -7,7 +7,7 @@
 //   · Nunca se baja una versión menor que la guardada (anti-rollback) ni una que no supere a la incluida en el plugin.
 // Todas las dependencias (red, almacén, cripto) entran por parámetro: así se prueba sin red ni navegador.
 
-import { ENTRY, MAX_ENVELOPE_BYTES, compareVersions, decideUpdate, fileUrl, isValidRepo, manifestUrl, parseEnvelope, parseVersion, validatePayload } from '../domain/update.js'
+import { ENTRY, MAX_ENVELOPE_BYTES, compareVersions, decideUpdate, fileUrls, isValidRepo, manifestUrls, parseEnvelope, parseVersion, validatePayload } from '../domain/update.js'
 
 const BAD_MAX = 20
 
@@ -61,27 +61,58 @@ export function createUpdater({ repo, publicKeys, loaderApi, localVersion, fetch
     return { version: m.version, source: text }
   }
 
+  /** Primer origen que responde con algo que cumple `accept`; null si ninguno (los errores de red de uno no impiden probar el siguiente). */
+  async function firstOk(urls, maxBytes, accept) {
+    for (const url of urls) {
+      try { const text = await fetchText(url, maxBytes); if (await accept(text)) return text } catch (e) { log.debug?.('origen no disponible:', e?.message ?? String(e)) }
+    }
+    return null
+  }
+
+  /**
+   * Pide el manifiesto a TODOS los orígenes y se queda con el de versión más alta que verifique la firma (un origen con caché vieja no
+   * esconde un release nuevo). `reason`: 'red' si ninguno respondió, o el motivo del rechazo si respondieron pero no verificó ninguno.
+   */
+  async function latestManifest() {
+    const got = await Promise.allSettled(manifestUrls(repo).map((u) => fetchText(u, MAX_ENVELOPE_BYTES)))
+    let best = null, rejected = null, answered = 0
+    for (const g of got) {
+      if (g.status !== 'fulfilled') continue
+      answered++
+      const r = await readEnvelope(g.value)
+      if (!r.ok) { rejected ??= r.reason; continue }
+      if (!best || compareVersions(r.manifest.version, best.manifest.version) === 1) best = { raw: g.value, manifest: r.manifest }
+    }
+    if (best) return { ok: true, ...best }
+    return answered ? { ok: false, reason: rejected ?? 'sobre' } : { ok: false, network: true }
+  }
+
   /**
    * Busca una versión nueva y, si la hay y es válida, la guarda para el PRÓXIMO arranque. Nunca lanza.
-   * @returns {Promise<{status:'disabled'|'downloaded'|'skip'|'rejected'|'error', version?:string, reason?:string}>}
+   * `keep: true` devuelve además `bundle` ({version, source}, ya verificado) para usarlo sin pasar por el almacén: así el primer arranque
+   * puede ejecutar la versión nueva aunque el almacén no guarde nada entre reinicios del cliente.
+   * @returns {Promise<{status:'disabled'|'downloaded'|'skip'|'rejected'|'error', version?:string, reason?:string, bundle?:{version:string, source:string}}>}
    */
-  async function check() {
+  async function check({ keep = false } = {}) {
     if (!enabled()) return { status: 'disabled' }
     try {
-      const raw = await fetchText(manifestUrl(repo), MAX_ENVELOPE_BYTES)
-      const r = await readEnvelope(raw)
-      if (!r.ok) { log.warn('manifiesto remoto rechazado:', r.reason); return { status: 'rejected', reason: r.reason } }
-      const m = r.manifest
+      const r = await latestManifest()
+      if (!r.ok) {
+        if (r.network) { log.warn('no se pudo comprobar actualizaciones: sin respuesta de ningún origen'); return { status: 'error', reason: 'red' } }
+        log.warn('manifiesto remoto rechazado:', r.reason); return { status: 'rejected', reason: r.reason }
+      }
+      const { raw, manifest: m } = r
       const cached = await store.get('current')
       const d = decideUpdate({ manifest: m, loaderApi, localVersion, cachedVersion: parseVersion(cached?.version) ? cached.version : null, badVersions: await badVersions() })
       if (d.action === 'skip') { log.debug('actualización omitida:', d.reason, m.version); return { status: 'skip', reason: d.reason, version: m.version } }
 
-      const text = await fetchText(fileUrl(repo, m.version, ENTRY), m.file.size)
-      if (!(await bundleMatches(m, text))) { log.warn('paquete remoto rechazado: no coincide con el manifiesto firmado', m.version); return { status: 'rejected', reason: 'hash', version: m.version } }
+      const text = await firstOk(fileUrls(repo, m.version, ENTRY), m.file.size, (x) => bundleMatches(m, x))
+      if (text == null) { log.warn('paquete remoto no disponible o no coincide con el manifiesto firmado', m.version); return { status: 'rejected', reason: 'hash', version: m.version } }
       const saved = await store.put('current', { version: m.version, envelope: raw, files: { [ENTRY]: text }, savedAt: Date.now() })
-      if (!saved) return { status: 'error', reason: 'almacén', version: m.version }
+      const extra = keep ? { bundle: { version: m.version, source: text } } : {}
+      if (!saved) { log.warn('no se pudo guardar la versión', m.version, '(el almacén del cliente no responde)'); return { status: 'error', reason: 'almacén', version: m.version, ...extra } }
       log.info('versión', m.version, 'descargada y verificada; se aplica al reiniciar el cliente')
-      return { status: 'downloaded', version: m.version }
+      return { status: 'downloaded', version: m.version, ...extra }
     } catch (e) {
       log.warn('no se pudo comprobar actualizaciones:', e?.message ?? String(e))
       return { status: 'error', reason: 'red' }

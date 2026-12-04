@@ -48,6 +48,9 @@ const css = () => {
   const inside = (sel) => ROOTS.map((r) => `${r} ${sel}, ${r}${sel}`).join(',')
   return `:root{${vars};${fs}}
 ${inside(':focus-visible')}{outline:2px solid var(--ds-gold-hi);outline-offset:1px}
+.ecx-launch[data-attn="1"]::after,.ecp-fab[data-attn="1"]::after{content:'';position:absolute;top:-3px;right:-3px;width:11px;height:11px;box-sizing:border-box;border-radius:50%;background:var(--ds-red);border:2px solid var(--ds-bg);animation:ds-attn 2s ease-in-out infinite}
+.ecp-fab[data-attn="1"]{opacity:1}
+@keyframes ds-attn{0%,100%{opacity:1}50%{opacity:.4}}
 @media (prefers-reduced-motion: reduce){${ROOTS.map((r) => `${r}, ${r} *`).join(',')}{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}`
 }
 

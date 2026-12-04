@@ -8,7 +8,9 @@ import { openSettings } from './settings.js'
 import { login, logout, sessionInfo } from '../application/session.js'
 import { app } from '../application/app.js'
 import { getUpdatePrefs, setUpdatePrefs } from '../application/update-prefs.js'
-import { getAdvisorPrefs, getPanelPrefs, setPanelPrefs, setLanguagePref } from '../application/preferences.js'
+import { getAdvisorPrefs, getMenuPrefs, getPanelPrefs, setMenuPrefs, setPanelPrefs, setLanguagePref } from '../application/preferences.js'
+import { updateCenter } from '../application/update-center.js'
+import { markSeen } from '../domain/menu.js'
 import { ROLE_FILL, parseRole, parseTier } from '../domain/lobby.js'
 import { getLang, t } from '../shared/i18n.js'
 import { log } from '../shared/logger.js'
@@ -61,6 +63,7 @@ export function loginMenu() {
         notify.success(t('login.ok'))
         app.resetData()              // la cuenta puede ser otra (otro plan): nada cacheado le sirve
         app.controller.refresh()
+        window.dispatchEvent(new Event('draftsage:update-state')) // repinta los puntitos de atención
         return { premium: r.premium }
       }
       return r.reason === 'network' ? t('login.errNetwork') : t('login.errBad')
@@ -78,6 +81,7 @@ async function logoutFlow() {
     logout()
     app.resetData()
     app.controller.refresh()
+    window.dispatchEvent(new Event('draftsage:update-state'))
     notify.success(t('logout.ok'))
   }
 }
@@ -164,6 +168,15 @@ function toggleLanguage() {
   window.dispatchEvent(new Event('draftsage:prefs'))
 }
 
+/** Pregunta «¿reiniciar ya?» cuando hay una actualización lista. Devuelve 'restart' o 'later' (Esc y clic fuera cuentan como «más tarde»). */
+export async function updatePrompt({ version }) {
+  const r = await openDialog({
+    id: 'update-prompt', title: t('upd.promptTitle'), body: h('p', null, t('upd.promptMsg', version)),
+    actions: [{ id: 'later', label: t('upd.later') }, { id: 'restart', label: t('upd.restartNow'), variant: 'primary' }],
+  }).result
+  return r.action === 'restart' ? 'restart' : 'later'
+}
+
 export function mainMenu() {
   return openSettings({
     applier: app.applier,
@@ -182,10 +195,17 @@ export function mainMenu() {
     getSession: sessionInfo,
     isSimulating: () => app.controller.getState().context?.source === 'manual',
     panelEnabled: () => getPanelPrefs().enabled,
+    menu: {
+      seen: () => getMenuPrefs().seen,
+      markSeen: (ids) => { setMenuPrefs({ seen: markSeen(getMenuPrefs().seen, ids) }); window.dispatchEvent(new Event('draftsage:update-state')) },
+    },
     updates: {
       mode: () => getUpdatePrefs().mode,
       setMode: (m) => { setUpdatePrefs({ mode: m }) },
       build: () => window.draftsage?.build?.() ?? { version: '?', source: 'packaged' },
+      state: () => updateCenter.state(),
+      checkNow: () => updateCenter.checkNow(),
+      restartNow: () => updateCenter.restartNow(),
     },
     actions: {
       login: loginMenu,

@@ -15,6 +15,7 @@
 
 import { ensureTheme } from './theme.js'
 import { h, whenReady } from './ui.js'
+import { watchAttention } from './components/common.js'
 import { icon } from './icons.js'
 import { pickTip } from './panel.js'
 import { buildSpellPair } from '../domain/configuration.js'
@@ -171,7 +172,7 @@ export function flashTile(id, root = document) {
  *          onMenu:()=>void, root?:Document}} deps — `panel` es lo que devuelve mountPanel().
  * Devuelve { destroy, sync }.
  */
-export async function mountNative({ panel, controller, catalog, overlay, advisor, filters, onMenu, root = document }) {
+export async function mountNative({ panel, controller, catalog, overlay, advisor, filters, onMenu, needsAttention, root = document }) {
   await whenReady()
   ensureStyle()
 
@@ -180,6 +181,7 @@ export async function mountNative({ panel, controller, catalog, overlay, advisor
     picks: h('div', { class: 'ecx ecx-picks', 'data-ecx': 'picks' }),
     launch: h('button', { class: 'ecx ecx-launch', type: 'button', 'data-ecx': 'launcher', title: t('nat.launch'), onclick: () => onMenu() }, 'DS'),
   }
+  watchAttention(el.launch, needsAttention) // puntito rojo: hay una actualización lista o falta iniciar sesión
   const sig = { loadout: '', picks: '' }
   let docked = false
   let warned = false
