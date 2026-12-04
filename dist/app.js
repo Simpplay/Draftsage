@@ -1,4 +1,4 @@
-/* draftsage v1.0.12 — generado por dev/tools/release.mjs; no editar */
+/* draftsage v1.0.13 — generado por dev/tools/release.mjs; no editar */
 
 // src/shared/strings.js
 var es = {
@@ -386,7 +386,63 @@ var es = {
   "set.updSrcPackaged": "incluida",
   "upd.updated": "Draftsage se actualiz\xF3 a la versi\xF3n {0}",
   "set.updAvailable": "Hay una versi\xF3n nueva (v{0}) lista. Reinicia el cliente de League para usarla.",
-  "upd.ready": "Draftsage {0} descargada: se aplicar\xE1 al reiniciar el cliente",
+  "tab.home": "Inicio",
+  "tab.data": "Datos",
+  "tab.helpers": "Ayudas",
+  "tab.apply": "Aplicar",
+  "tab.more": "M\xE1s",
+  "tab.attn": "Requiere tu atenci\xF3n",
+  "tab.new": "Nuevo",
+  "tog.on": "Activado",
+  "tog.off": "Desactivado",
+  "home.upd.title": "Actualizaci\xF3n lista: v{0}",
+  "home.upd.body": "Reinicia para usarla. Tarda unos segundos.",
+  "home.upd.restart": "Reiniciar ahora",
+  "home.upd.reinstallTitle": "Hay que reinstalar Draftsage",
+  "home.upd.reinstallBody": "La versi\xF3n nueva necesita instalar el plugin de nuevo. Desc\xE1rgalo en github.com/Simpplay/Draftsage/releases",
+  "home.upd.ok": "Draftsage est\xE1 al d\xEDa (v{0})",
+  "home.upd.check": "Buscar actualizaciones",
+  "home.upd.checking": "Buscando\u2026",
+  "home.upd.none": "Ya tienes la \xFAltima versi\xF3n.",
+  "home.upd.err": "No se pudo comprobar. Revisa tu conexi\xF3n.",
+  "home.todo.login": "Falta iniciar sesi\xF3n",
+  "home.todo.loginBody": "Elegiste Coachless como fuente y sin cuenta no hay datos.",
+  "home.todo.loginBtn": "Iniciar sesi\xF3n",
+  "home.todo.loginAlt": "Usar Auto",
+  "home.todo.loginAltTip": "Cambia la fuente a Auto: usa LoLalytics sin necesidad de cuenta",
+  "home.todo.sim": "Simulaci\xF3n activa",
+  "home.todo.simBody": "Lo que ves NO es tu partida.",
+  "home.todo.simBtn": "Salir",
+  "home.todo.new": "Novedad: {0}",
+  "home.todo.newBtn": "Verlo",
+  "home.new.clash": "Bans de Clash",
+  "home.new.clashBody": "Bans recomendados al revisar a un rival de Clash.",
+  "home.ok": "Todo en orden",
+  "home.okBody": "Entra a Champion Select y ver\xE1s la runa y los hechizos recomendados.",
+  "home.screen": "En pantalla",
+  "home.panelBody": "Panel con la recomendaci\xF3n en Champion Select.",
+  "home.overlayBody": "Win rate sobre cada campe\xF3n de la cuadr\xEDcula.",
+  "home.how": "C\xF3mo se usa",
+  "home.how1": "Entra a Champion Select y elige tu l\xEDnea.",
+  "home.how2": "Mira la runa y los hechizos recomendados.",
+  "home.how3": "Pulsa \u26A1 para ponerlos en el cliente (se activa en la pesta\xF1a Aplicar).",
+  "helpers.desc": "Funciones extra durante el draft. Cada una se apaga con un clic.",
+  "helpers.advisorBody": "Sugiere campeones seg\xFAn la composici\xF3n (iTero). Antes de activarlo ver\xE1s el aviso de privacidad.",
+  "helpers.clashBody": "Bans recomendados al revisar a un rival de Clash.",
+  "set.d.patchesFree": "Los parches extra (+1, +2) requieren cuenta premium.",
+  "set.d.updates": "Auto: descarga las versiones nuevas y te pregunta si reiniciar. Solo incluida: no descarga nada.",
+  "more.tools": "Herramientas",
+  "more.simulateBody": "Prueba el plugin sin estar en una partida.",
+  "more.corsBody": "Si no salen datos: pasos para activar DisableWebSecurity.",
+  "more.resetBody": "Si el panel qued\xF3 fuera de la pantalla.",
+  "more.langBody": "Espa\xF1ol. Pulsa para cambiar a ingl\xE9s.",
+  "more.restartBody": "Recarga League para aplicar cambios al momento.",
+  "more.restart": "Reiniciar el cliente",
+  "upd.promptTitle": "Actualizaci\xF3n disponible",
+  "upd.promptMsg": "Draftsage {0} est\xE1 lista. \xBFReiniciar el cliente ahora para usarla? Tarda unos segundos.",
+  "upd.later": "M\xE1s tarde",
+  "upd.restartNow": "Reiniciar ahora",
+  "upd.ready": "Draftsage {0} lista. Te preguntaremos si reiniciar al terminar la selecci\xF3n.",
   "upd.reinstall": "Hay una versi\xF3n nueva de Draftsage que exige reinstalar el plugin",
   "build.shards": "Fragmentos",
   "build.spells": "Hechizos",
@@ -862,7 +918,63 @@ var en = {
   "set.updSrcPackaged": "bundled",
   "upd.updated": "Draftsage updated to version {0}",
   "set.updAvailable": "A new version (v{0}) is ready. Restart the League client to use it.",
-  "upd.ready": "Draftsage {0} downloaded: it will apply when you restart the client",
+  "tab.home": "Home",
+  "tab.data": "Data",
+  "tab.helpers": "Helpers",
+  "tab.apply": "Apply",
+  "tab.more": "More",
+  "tab.attn": "Needs your attention",
+  "tab.new": "New",
+  "tog.on": "On",
+  "tog.off": "Off",
+  "home.upd.title": "Update ready: v{0}",
+  "home.upd.body": "Restart to use it. It takes a few seconds.",
+  "home.upd.restart": "Restart now",
+  "home.upd.reinstallTitle": "Draftsage must be reinstalled",
+  "home.upd.reinstallBody": "The new version needs the plugin to be installed again. Download it at github.com/Simpplay/Draftsage/releases",
+  "home.upd.ok": "Draftsage is up to date (v{0})",
+  "home.upd.check": "Check for updates",
+  "home.upd.checking": "Checking\u2026",
+  "home.upd.none": "You already have the latest version.",
+  "home.upd.err": "Could not check. Check your connection.",
+  "home.todo.login": "Sign-in needed",
+  "home.todo.loginBody": "You chose Coachless as the source and there is no data without an account.",
+  "home.todo.loginBtn": "Sign in",
+  "home.todo.loginAlt": "Use Auto",
+  "home.todo.loginAltTip": "Switch the source to Auto: uses LoLalytics, no account needed",
+  "home.todo.sim": "Simulation on",
+  "home.todo.simBody": "What you see is NOT your game.",
+  "home.todo.simBtn": "Exit",
+  "home.todo.new": "New: {0}",
+  "home.todo.newBtn": "See it",
+  "home.new.clash": "Clash bans",
+  "home.new.clashBody": "Recommended bans when you scout a Clash opponent.",
+  "home.ok": "All good",
+  "home.okBody": "Enter Champion Select and you will see the recommended rune and spells.",
+  "home.screen": "On screen",
+  "home.panelBody": "Panel with the recommendation in Champion Select.",
+  "home.overlayBody": "Win rate on every champion in the grid.",
+  "home.how": "How it works",
+  "home.how1": "Enter Champion Select and pick your lane.",
+  "home.how2": "Look at the recommended rune and spells.",
+  "home.how3": "Press \u26A1 to set them in the client (turn it on in the Apply tab).",
+  "helpers.desc": "Extra features during the draft. Each one turns off with a click.",
+  "helpers.advisorBody": "Suggests champions based on the composition (iTero). You will see the privacy notice before turning it on.",
+  "helpers.clashBody": "Recommended bans when you scout a Clash opponent.",
+  "set.d.patchesFree": "Extra patches (+1, +2) need a premium account.",
+  "set.d.updates": "Auto: downloads new versions and asks you to restart. Bundled only: downloads nothing.",
+  "more.tools": "Tools",
+  "more.simulateBody": "Try the plugin without being in a game.",
+  "more.corsBody": "If no data shows up: steps to enable DisableWebSecurity.",
+  "more.resetBody": "If the panel ended up off-screen.",
+  "more.langBody": "English. Click to switch to Spanish.",
+  "more.restartBody": "Reloads League to apply changes right away.",
+  "more.restart": "Restart the client",
+  "upd.promptTitle": "Update available",
+  "upd.promptMsg": "Draftsage {0} is ready. Restart the client now to use it? It takes a few seconds.",
+  "upd.later": "Later",
+  "upd.restartNow": "Restart now",
+  "upd.ready": "Draftsage {0} is ready. We will ask whether to restart when the selection ends.",
   "upd.reinstall": "A new Draftsage version requires reinstalling the plugin",
   "build.shards": "Shards",
   "build.spells": "Spells",
@@ -1832,6 +1944,24 @@ function setClashPrefs(patch) {
   }
   return next;
 }
+var MENU_KEY = "draftsage/menu";
+function getMenuPrefs() {
+  let o = null;
+  try {
+    o = DataStore.get(MENU_KEY, {});
+  } catch {
+  }
+  return { seen: Array.isArray(o == null ? void 0 : o.seen) ? o.seen.filter((x) => typeof x === "string").slice(-50) : [] };
+}
+function setMenuPrefs(patch) {
+  const next = { ...getMenuPrefs(), ...patch };
+  const clean = { seen: Array.isArray(next.seen) ? next.seen.filter((x) => typeof x === "string").slice(-50) : [] };
+  try {
+    DataStore.set(MENU_KEY, clean);
+  } catch {
+  }
+  return clean;
+}
 
 // src/shared/logger.js
 var TAG = "[draftsage]";
@@ -1890,6 +2020,9 @@ var css = () => {
   const inside = (sel) => ROOTS.map((r) => `${r} ${sel}, ${r}${sel}`).join(",");
   return `:root{${vars};${fs}}
 ${inside(":focus-visible")}{outline:2px solid var(--ds-gold-hi);outline-offset:1px}
+.ecx-launch[data-attn="1"]::after,.ecp-fab[data-attn="1"]::after{content:'';position:absolute;top:-3px;right:-3px;width:11px;height:11px;box-sizing:border-box;border-radius:50%;background:var(--ds-red);border:2px solid var(--ds-bg);animation:ds-attn 2s ease-in-out infinite}
+.ecp-fab[data-attn="1"]{opacity:1}
+@keyframes ds-attn{0%,100%{opacity:1}50%{opacity:.4}}
 @media (prefers-reduced-motion: reduce){${ROOTS.map((r) => `${r}, ${r} *`).join(",")}{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}`;
 };
 function ensureTheme(doc = document) {
@@ -2312,6 +2445,27 @@ function compareVersions(a, b) {
   return 0;
 }
 
+// src/domain/menu.js
+var TABS = Object.freeze(["home", "data", "helpers", "apply", "more"]);
+var NEW_FEATURES = Object.freeze([{ id: "clash", tab: "helpers" }]);
+function computeAttention({ update, session, sourceMode = "auto", simulating = false, seen = [] } = {}) {
+  const items = [];
+  if (update == null ? void 0 : update.needsReinstall) items.push({ id: "reinstall", tab: "home", kind: "reinstall" });
+  else if ((update == null ? void 0 : update.pending) && compareVersions(update.pending, update.version) === 1) items.push({ id: "update", tab: "home", kind: "update" });
+  if (needsLogin(sourceMode) && !(session == null ? void 0 : session.loggedIn)) items.push({ id: "login", tab: "home", kind: "login" });
+  if (simulating) items.push({ id: "sim", tab: "home", kind: "sim" });
+  for (const f of NEW_FEATURES) if (!seen.includes(f.id)) items.push({ id: "new-" + f.id, tab: f.tab, kind: "new", feature: f.id });
+  const tabs = Object.fromEntries(TABS.map((id) => [id, false]));
+  for (const it of items) {
+    tabs[it.tab] = true;
+    tabs.home = true;
+  }
+  return { items, tabs, urgent: items.some((i) => i.kind === "update" || i.kind === "reinstall" || i.kind === "login") };
+}
+function markSeen(seen, ids, max = 50) {
+  return [.../* @__PURE__ */ new Set([...Array.isArray(seen) ? seen : [], ...ids])].filter((x) => typeof x === "string").slice(-max);
+}
+
 // src/presentation/settings.js
 var STYLE_ID3 = "draftsage-settings-style";
 var CSS2 = `
@@ -2361,20 +2515,53 @@ var CSS2 = `
 .ecs-chips-r .ecs-chip{flex:0 0 calc(20% - 5px);padding:6px 0;font-size:10px}
 .ecs-chip[aria-disabled=true]{opacity:.35;cursor:not-allowed}
 .ecs-chip[aria-disabled=true]:hover{border-color:var(--ds-border);color:var(--ds-mute)}
-.ecs-more{display:flex;align-items:center;gap:6px;align-self:center;padding:4px 10px;background:none;border:0;color:#6b6b73;font:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-.ecs-more:hover{color:var(--ds-text)}
-.ecs-more .ec-ico{transition:transform .2s}
-.ecs-more[aria-expanded=true] .ec-ico{transform:rotate(180deg)}
-.ecs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px}
-.ecs-mini{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 2px 6px;background:var(--ds-surface);border:1px solid var(--ds-border-soft);color:var(--ds-mute);font:inherit;cursor:pointer}
-.ecs-mini small{font-size:10px;letter-spacing:.05em;text-transform:uppercase}
-.ecs-mini:hover{border-color:var(--ds-gold-dim);color:var(--ds-text)}
-.ecs-mini[aria-pressed=false]{opacity:.6}
+.ecs-tabs{display:flex;gap:2px;border-bottom:1px solid var(--ds-border-soft);margin:-4px 0 0}
+.ecs-tab{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ds-mute);font:inherit;font-size:11px;letter-spacing:.04em;cursor:pointer;transition:.15s}
+.ecs-tab:hover{color:var(--ds-text)}
+.ecs-tab[aria-selected=true]{color:var(--ds-text-hi);border-bottom-color:var(--ds-gold)}
+.ecs-tab .ecs-dot{position:absolute;top:5px;left:calc(50% + 8px)}
+.ecs-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ds-red);box-shadow:0 0 0 2px var(--ds-bg);flex:none;animation:ecs-pulse 2s ease-in-out infinite}
+.ecs-dot[data-kind=new]{background:var(--ds-gold-hi)}
+@keyframes ecs-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.ecs-new{display:inline-block;margin-left:6px;padding:0 5px;border-radius:7px;background:var(--ds-gold-hi);color:#1a1408;font:bold 9px/14px sans-serif;letter-spacing:.06em;text-transform:uppercase;vertical-align:1px}
+.ecs-panel{display:flex;flex-direction:column;gap:12px;min-height:340px}
+.ecs-intro{margin:0;font-size:12px;line-height:1.4;color:var(--ds-meta)}
+.ecs-h{display:flex;align-items:center;gap:6px;margin:4px 0 -4px;font:bold 11px sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ds-gold)}
+.ecs-card{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--ds-border);border-radius:6px;background:var(--ds-surface)}
+.ecs-card[data-tone=gold]{border-color:var(--ds-gold);background:linear-gradient(90deg,var(--ds-gold-bg),var(--ds-surface));box-shadow:0 0 12px rgba(200,170,110,.2)}
+.ecs-card[data-tone=warn]{border-color:var(--ds-amber)}
+.ecs-card[data-tone=ok]{border-color:var(--ds-border-soft)}
+.ecs-card-t{display:flex;align-items:center;gap:8px;font:bold 13px sans-serif;color:var(--ds-text-hi)}
+.ecs-card-t .ec-ico{flex:none;color:var(--ds-gold)}
+.ecs-card p{margin:0;font-size:12px;line-height:1.4;color:var(--ds-meta)}
+.ecs-btns{display:flex;flex-wrap:wrap;gap:8px}
+.ecs-btn{padding:8px 14px;background:var(--ds-surface-2);border:1px solid var(--ds-border);color:var(--ds-text);font:inherit;font-size:12px;cursor:pointer;transition:.15s}
+.ecs-btn:hover{border-color:var(--ds-gold);color:var(--ds-text-hi)}
+.ecs-btn[data-primary]{background:linear-gradient(#3b3119,#1f1a0c);border-color:var(--ds-gold);color:var(--ds-text-hi);font-weight:bold}
+.ecs-btn[disabled]{opacity:.5;cursor:default}
+.ecs-row{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:10px 12px;background:var(--ds-surface);border:1px solid var(--ds-border-soft);color:var(--ds-meta);font:inherit;text-align:left;cursor:pointer;transition:.15s}
+.ecs-row:hover{border-color:var(--ds-gold-dim)}
+.ecs-row-ico{width:34px;height:34px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--ds-surface-2);border:1px solid var(--ds-border);color:var(--ds-mute)}
+.ecs-row-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ecs-row-t b{font-size:13px;color:var(--ds-text-hi)}
+.ecs-row-t small{font-size:11px;line-height:1.35;color:var(--ds-meta)}
+.ecs-state{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ds-mute)}
+.ecs-row[aria-checked=true]{border-color:var(--ds-gold-dim)}
+.ecs-row[aria-checked=true] .ecs-row-ico{color:#1a1408;background:radial-gradient(circle,var(--ds-text-hi),var(--ds-gold));border-color:var(--ds-text-hi)}
+.ecs-row[aria-checked=true] .ecs-state{color:var(--ds-gold-hi)}
+.ecs-row[aria-checked=true] .ecs-switch{border-color:var(--ds-gold);background:#2a2112}
+.ecs-row[aria-checked=true] .ecs-switch::after{left:26px;background:var(--ds-gold-hi);box-shadow:0 0 8px var(--ds-gold)}
+.ecs-row > .ec-ico:last-child{flex:none;color:var(--ds-mute-2)}
+.ecs-todo{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--ds-red);border-radius:6px;background:var(--ds-surface)}
+.ecs-todo[data-kind=new]{border-color:var(--ds-gold-dim)}
+.ecs-todo[data-kind=sim]{border-color:var(--ds-amber)}
+.ecs-todo-t{display:flex;align-items:center;gap:8px;font:bold 13px sans-serif;color:var(--ds-text-hi)}
+.ecs-todo p{margin:0;font-size:12px;line-height:1.4;color:var(--ds-meta)}
+.ecs-steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;counter-reset:s}
+.ecs-steps li{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.4;color:var(--ds-text)}
+.ecs-steps li::before{counter-increment:s;content:counter(s);flex:none;width:20px;height:20px;border-radius:50%;background:var(--ds-surface-2);border:1px solid var(--ds-gold-dim);color:var(--ds-gold-hi);font:bold 11px/18px sans-serif;text-align:center}
 .ecs-pop{animation:ecs-in .18s ease-out}
 @keyframes ecs-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-.ecs-sec{display:flex;flex-direction:column;gap:12px;padding-top:12px;border-top:1px solid var(--ds-border-soft)}
-.ecs-sh{display:flex;flex-direction:column;gap:2px}
-.ecs-sh h3{display:flex;align-items:center;gap:7px;margin:0;font:bold 12px sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ds-gold)}
 .ecs-desc{margin:0;font-size:11px;line-height:1.4;color:var(--ds-meta);letter-spacing:0;text-transform:none}
 .ecs-cap + .ecs-desc{margin:-5px 0 8px}
 `;
@@ -2390,82 +2577,139 @@ var TARGETS = [
   { id: "own", ico: "page", label: "set.own", tip: "set.ownTip" },
   { id: "current", ico: "swap", label: "set.current", tip: "set.currentTip" }
 ];
-function openSettings({ applier: applier2, catalog: catalog2, filters, source, overlay: overlay2, bans: bans2, advisor: advisor2, mastery: mastery2, getSession, isSimulating, panelEnabled, updates, actions }) {
+var TAB_ICON = { home: "recall", data: "swap", helpers: "spark", apply: "bolt", more: "gear" };
+function openSettings({ applier: applier2, catalog: catalog2, filters, source, overlay: overlay2, bans: bans2, advisor: advisor2, mastery: mastery2, getSession, isSimulating, panelEnabled, menu, updates, actions }) {
   ensureStyle2();
   const box = h("div", { class: "ecs" });
-  let more = false;
+  const seenAtOpen = menu.seen();
+  let tab = "home";
   let regionsOpen = false;
   let regionsAnim = false;
+  let updMsg = "";
   let handle;
   const go = (fn) => {
     handle.close();
     Promise.resolve().then(fn).catch((e) => log.error("ajustes:", e));
   };
-  const build = () => {
-    const cfg = applier2.getSettings();
-    const ses = getSession();
-    const plan = ses.loggedIn ? h("div", { class: "ecs-plan", "data-plan": ses.premium ? "premium" : "free", title: ses.email ?? "" }, icon(ses.premium ? "crown" : "user", 14), ses.premium ? t("set.premium") : t("set.free")) : h("button", { type: "button", class: "ecs-plan", "data-plan": "none", title: t("set.enterTip"), onclick: () => go(actions.login) }, icon("user", 14), t("set.enter"));
-    const cur = updates.build();
-    const newer = cur.pending && compareVersions(cur.pending, cur.version) > 0 ? cur.pending : null;
-    const updNotice = cur.needsReinstall ? h("div", { class: "ecs-upd", "data-update-notice": "reinstall", role: "status" }, icon("warn", 14), t("upd.reinstall")) : newer ? h("div", { class: "ecs-upd", "data-update-notice": "restart", role: "status" }, icon("refresh", 14), t("set.updAvailable", newer)) : null;
-    const top = h(
-      "div",
-      { class: "ecs-top" },
-      h("div", { class: "ecs-brand" }, icon("gear", 16), "Draftsage", h("span", { class: "ecs-ver", "data-version": cur.version, title: t("set.updatesTip", cur.version, t(cur.source === "remote" ? "set.updSrcRemote" : "set.updSrcPackaged")) }, "v" + cur.version)),
-      plan,
-      ses.loggedIn && h("button", { type: "button", class: "ecs-ib", title: t("set.logout"), "data-act": "logout", onclick: () => go(actions.logout) }, icon("logout", 15))
-    );
-    const power = h("button", {
+  const goBack = (fn) => go(async () => {
+    var _a;
+    await ((_a = await fn()) == null ? void 0 : _a.result);
+    actions.reopen();
+  });
+  const select = (id, focus = false) => {
+    var _a;
+    tab = id;
+    const fresh = NEW_FEATURES.filter((f) => f.tab === id).map((f) => f.id);
+    if (fresh.length) menu.markSeen(fresh);
+    render();
+    if (focus) (_a = box.querySelector(`[data-tab=${id}]`)) == null ? void 0 : _a.focus();
+  };
+  const dot = (kind = "attn") => h("span", { class: "ecs-dot", "data-kind": kind, role: "img", "aria-label": t(kind === "new" ? "tab.new" : "tab.attn"), title: t(kind === "new" ? "tab.new" : "tab.attn") });
+  const badgeNew = () => h("span", { class: "ecs-new" }, t("tab.new"));
+  const trow = (act, ico, title, body, on, onclick, { tip, isNew } = {}) => h(
+    "button",
+    {
       type: "button",
-      class: "ecs-power",
-      "aria-pressed": String(cfg.enabled),
-      "data-act": "power",
-      title: cfg.enabled ? t("set.applyOn") : t("set.applyOff"),
-      onclick: () => {
-        if (cfg.enabled) {
-          applier2.setEnabled(false);
-          render();
-        } else go(async () => {
-          await actions.enableApply();
-          actions.reopen();
-        });
-      }
-    }, h("span", { class: "ecs-bolt" }, icon("bolt", 20)), h("span", { class: "ecs-power-t" }, t("set.apply")), h("span", { class: "ecs-switch" }));
-    const target = h(
+      class: "ecs-row",
+      role: "switch",
+      "aria-checked": String(!!on),
+      "data-act": act,
+      title: tip ?? body,
+      onclick
+    },
+    h("span", { class: "ecs-row-ico" }, icon(ico, 18)),
+    h("span", { class: "ecs-row-t" }, h("b", null, title, isNew && badgeNew()), h("small", null, body)),
+    h("span", { class: "ecs-state" }, t(on ? "tog.on" : "tog.off")),
+    h("span", { class: "ecs-switch" })
+  );
+  const arow = (act, ico, title, body, onclick) => h(
+    "button",
+    { type: "button", class: "ecs-row", "data-act": act, title: body, onclick },
+    h("span", { class: "ecs-row-ico" }, icon(ico, 18)),
+    h("span", { class: "ecs-row-t" }, h("b", null, title), h("small", null, body)),
+    icon("next", 16)
+  );
+  const btn = (label, onclick, { primary, act, tip, disabled } = {}) => h("button", { type: "button", class: "ecs-btn", "data-primary": primary ? "" : null, "data-act": act ?? null, title: tip ?? null, disabled: disabled ? "" : null, onclick }, label);
+  const desc = (key2) => h("p", { class: "ecs-desc" }, t(key2));
+  const heading = (ico, key2) => h("div", { class: "ecs-h" }, icon(ico, 14), t(key2));
+  const homeTab = (cur, attn) => {
+    const up = updates.state();
+    const restartCard = attn.items.some((i) => i.kind === "update");
+    const card = up.needsReinstall ? h(
       "div",
-      null,
-      h("div", { class: "ecs-cap" }, icon("page", 13), t("set.runes")),
-      h("div", { class: "ecs-seg", role: "radiogroup" }, TARGETS.map((x) => h("button", {
-        type: "button",
-        class: "ecs-tile",
-        role: "radio",
-        "aria-checked": String(cfg.target === x.id),
-        "data-target": x.id,
-        title: t(x.tip),
-        onclick: () => {
-          applier2.setSettings({ target: x.id });
-          render();
-        }
-      }, icon(x.ico, 24), h("small", null, t(x.label)))))
-    );
-    const flashIcon = catalog2.spell(4).icon;
-    const keys = h(
+      { class: "ecs-card", "data-tone": "warn", "data-update-notice": "reinstall", role: "status" },
+      h("div", { class: "ecs-card-t" }, icon("warn", 16), t("home.upd.reinstallTitle")),
+      h("p", null, t("home.upd.reinstallBody"))
+    ) : restartCard ? h(
       "div",
-      null,
-      h("div", { class: "ecs-cap" }, icon("spark", 13), t("set.flash")),
-      h("div", { class: "ecs-keys", role: "radiogroup" }, ["d", "f"].map((k) => h("button", {
-        type: "button",
-        class: "ecs-key",
-        role: "radio",
-        "aria-checked": String(cfg.flashKey === k),
-        "data-key": k,
-        title: t("set.flashKey", k.toUpperCase()),
-        onclick: () => {
-          applier2.setSettings({ flashKey: k });
-          render();
-        }
-      }, flashIcon && h("img", { src: flashIcon, alt: "", draggable: "false" }), k.toUpperCase())))
+      { class: "ecs-card", "data-tone": "gold", "data-update-notice": "restart", role: "status" },
+      h("div", { class: "ecs-card-t" }, icon("refresh", 16), t("home.upd.title", up.pending)),
+      h("p", null, t("home.upd.body")),
+      h("div", { class: "ecs-btns" }, btn(t("home.upd.restart"), () => updates.restartNow(), { primary: true, act: "update-restart" }))
+    ) : h(
+      "div",
+      { class: "ecs-card", "data-tone": "ok", "data-update-notice": "none" },
+      h("div", { class: "ecs-card-t" }, icon("check", 16), t("home.upd.ok", cur.version)),
+      up.canCheck && h("div", { class: "ecs-btns" }, btn(t(up.checking ? "home.upd.checking" : "home.upd.check"), async () => {
+        updMsg = "";
+        const r = await updates.checkNow();
+        updMsg = !r ? "" : r.status === "error" ? t("home.upd.err") : !updates.state().pending && r.status !== "rejected" ? t("home.upd.none") : "";
+        render();
+      }, { act: "update-check", disabled: up.checking })),
+      updMsg && h("p", { role: "status", "data-update-msg": "" }, updMsg)
     );
+    const todos = attn.items.filter((i) => i.kind === "login" || i.kind === "sim" || i.kind === "new").map((i) => {
+      if (i.kind === "login") return h(
+        "div",
+        { class: "ecs-todo", "data-kind": "login", "data-todo": "login" },
+        h("div", { class: "ecs-todo-t" }, dot(), t("home.todo.login")),
+        h("p", null, t("home.todo.loginBody")),
+        h("div", { class: "ecs-btns" }, btn(t("home.todo.loginBtn"), () => goBack(actions.login), { primary: true, act: "todo-login" }), btn(t("home.todo.loginAlt"), () => {
+          source.set("auto");
+          render();
+        }, { tip: t("home.todo.loginAltTip"), act: "todo-auto" }))
+      );
+      if (i.kind === "sim") return h(
+        "div",
+        { class: "ecs-todo", "data-kind": "sim", "data-todo": "sim" },
+        h("div", { class: "ecs-todo-t" }, dot(), t("home.todo.sim")),
+        h("p", null, t("home.todo.simBody")),
+        h("div", { class: "ecs-btns" }, btn(t("home.todo.simBtn"), () => {
+          actions.unsimulate();
+          render();
+        }, { primary: true, act: "todo-unsim" }))
+      );
+      return h(
+        "div",
+        { class: "ecs-todo", "data-kind": "new", "data-todo": i.id },
+        h("div", { class: "ecs-todo-t" }, dot("new"), t("home.todo.new", t("home.new." + i.feature))),
+        h("p", null, t("home.new." + i.feature + "Body")),
+        h("div", { class: "ecs-btns" }, btn(t("home.todo.newBtn"), () => {
+          var _a;
+          return select(((_a = NEW_FEATURES.find((f) => f.id === i.feature)) == null ? void 0 : _a.tab) ?? "home");
+        }, { act: "todo-new" }))
+      );
+    });
+    const allGood = !attn.items.some((i) => i.kind !== "new");
+    return [
+      card,
+      ...todos,
+      allGood && h("div", { class: "ecs-card", "data-tone": "ok", "data-todo": "ok" }, h("div", { class: "ecs-card-t" }, icon("check", 16), t("home.ok")), h("p", null, t("home.okBody"))),
+      heading("eye", "home.screen"),
+      trow("panel", panelEnabled() ? "eye" : "eyeOff", t("set.panel"), t("home.panelBody"), panelEnabled(), () => {
+        actions.togglePanel();
+        render();
+      }, { tip: panelEnabled() ? t("set.panelHide") : t("set.panelShow") }),
+      trow("overlay", "swords", t("set.overlay"), t("home.overlayBody"), overlay2.isEnabled(), () => {
+        overlay2.setEnabled(!overlay2.isEnabled());
+        window.dispatchEvent(new Event("draftsage:prefs"));
+        render();
+      }, { tip: overlay2.isEnabled() ? t("set.overlayOn") : t("set.overlayOff") }),
+      heading("page", "home.how"),
+      h("ol", { class: "ecs-steps" }, ["home.how1", "home.how2", "home.how3"].map((k) => h("li", null, t(k))))
+    ];
+  };
+  const dataTab = (ses) => {
     const fl = filters.get();
     const eloChip = (id, label, tip, pressed, onclick) => h("button", { type: "button", class: "ecs-chip", "data-tier": id, "aria-pressed": String(pressed), title: tip, onclick }, label);
     const elo = h(
@@ -2571,7 +2815,8 @@ function openSettings({ applier: applier2, catalog: catalog2, filters, source, o
             render();
           }
         ))
-      )
+      ),
+      !premium && desc("set.d.patchesFree")
     );
     const srcMode = source.get();
     const srcChip = (id, label, tip) => h("button", { type: "button", class: "ecs-chip", "data-source": id, "aria-pressed": String(srcMode === id), title: tip, onclick: () => {
@@ -2590,44 +2835,15 @@ function openSettings({ applier: applier2, catalog: catalog2, filters, source, o
         srcChip("auto", t("set.srcAuto"), t("set.srcAutoTip"))
       )
     );
-    const sim = isSimulating();
-    const mini = (act, ico, label, tip, onclick, pressed) => h("button", { type: "button", class: "ecs-mini", "data-act": act, title: tip, "aria-pressed": pressed == null ? null : String(pressed), onclick }, icon(ico, 20), h("small", null, label));
-    const grid = h(
-      "div",
-      { class: "ecs-grid ecs-pop" },
-      mini("simulate", "target", t("set.simulate"), t("set.simulateTip"), () => go(actions.simulate)),
-      sim && mini("unsimulate", "close", t("set.exit"), t("set.exitTip"), () => {
-        actions.unsimulate();
-        render();
-      }),
-      mini("cors", "plug", t("set.conn"), t("set.connTip"), () => go(actions.cors))
-    );
-    const generalMinis = [
-      mini("panel", panelEnabled() ? "eye" : "eyeOff", t("set.panel"), panelEnabled() ? t("set.panelHide") : t("set.panelShow"), () => {
-        actions.togglePanel();
-        render();
-      }, panelEnabled()),
-      mini("overlay", "swords", t("set.overlay"), overlay2.isEnabled() ? t("set.overlayOn") : t("set.overlayOff"), () => {
-        overlay2.setEnabled(!overlay2.isEnabled());
-        window.dispatchEvent(new Event("draftsage:prefs"));
-        render();
-      }, overlay2.isEnabled()),
-      mini("clash", "shield", t("set.clash"), bans2.isEnabled() ? t("set.clashOn") : t("set.clashOff"), () => {
-        bans2.setEnabled(!bans2.isEnabled());
-        window.dispatchEvent(new Event("draftsage:prefs"));
-        render();
-      }, bans2.isEnabled()),
-      mini("lang", "globe", getLang().toUpperCase(), t("set.langTip"), () => {
-        actions.toggleLanguage();
-        relabel();
-      }),
-      mini("resetpos", "refresh", t("set.resetPos"), t("set.resetPosTip"), () => actions.resetPanel())
-    ];
-    const advisorMini = mini(
+    return [h("p", { class: "ecs-intro" }, t("set.sec.dataDesc")), src, desc("set.d.source"), elo, desc("set.d.elo"), patches, regions];
+  };
+  const helpersTab = () => {
+    const advisorRow = trow(
       "advisor",
       "spark",
       t("set.advisor"),
-      advisor2.isEnabled() ? t("set.advisorOn") : t("set.advisorOff"),
+      t("helpers.advisorBody"),
+      advisor2.isEnabled(),
       () => {
         if (advisor2.isEnabled()) {
           advisor2.setEnabled(false);
@@ -2637,7 +2853,7 @@ function openSettings({ applier: applier2, catalog: catalog2, filters, source, o
           actions.reopen();
         });
       },
-      advisor2.isEnabled()
+      { tip: advisor2.isEnabled() ? t("set.advisorOn") : t("set.advisorOff") }
     );
     const mOn = mastery2.isEnabled();
     const mW = mastery2.weight();
@@ -2671,8 +2887,94 @@ function openSettings({ applier: applier2, catalog: catalog2, filters, source, o
         ))
       )
     );
+    return [
+      h("p", { class: "ecs-intro" }, t("helpers.desc")),
+      trow("overlay", "swords", t("set.overlay"), t("home.overlayBody"), overlay2.isEnabled(), () => {
+        overlay2.setEnabled(!overlay2.isEnabled());
+        window.dispatchEvent(new Event("draftsage:prefs"));
+        render();
+      }, { tip: overlay2.isEnabled() ? t("set.overlayOn") : t("set.overlayOff") }),
+      advisorRow,
+      masteryRow,
+      desc("set.d.mastery"),
+      trow(
+        "clash",
+        "shield",
+        t("set.clash"),
+        t("helpers.clashBody"),
+        bans2.isEnabled(),
+        () => {
+          bans2.setEnabled(!bans2.isEnabled());
+          window.dispatchEvent(new Event("draftsage:prefs"));
+          render();
+        },
+        { tip: bans2.isEnabled() ? t("set.clashOn") : t("set.clashOff"), isNew: !seenAtOpen.includes("clash") }
+      )
+    ];
+  };
+  const applyTab = () => {
+    const cfg = applier2.getSettings();
+    const power = h("button", {
+      type: "button",
+      class: "ecs-power",
+      "aria-pressed": String(cfg.enabled),
+      "data-act": "power",
+      title: cfg.enabled ? t("set.applyOn") : t("set.applyOff"),
+      onclick: () => {
+        if (cfg.enabled) {
+          applier2.setEnabled(false);
+          render();
+        } else go(async () => {
+          await actions.enableApply();
+          actions.reopen();
+        });
+      }
+    }, h("span", { class: "ecs-bolt" }, icon("bolt", 20)), h("span", { class: "ecs-power-t" }, t("set.apply")), h("span", { class: "ecs-state" }, t(cfg.enabled ? "tog.on" : "tog.off")), h("span", { class: "ecs-switch" }));
+    const target = h(
+      "div",
+      null,
+      h("div", { class: "ecs-cap" }, icon("page", 13), t("set.runes")),
+      h("div", { class: "ecs-seg", role: "radiogroup" }, TARGETS.map((x) => h("button", {
+        type: "button",
+        class: "ecs-tile",
+        role: "radio",
+        "aria-checked": String(cfg.target === x.id),
+        "data-target": x.id,
+        title: t(x.tip),
+        onclick: () => {
+          applier2.setSettings({ target: x.id });
+          render();
+        }
+      }, icon(x.ico, 24), h("small", null, t(x.label)))))
+    );
+    const flashIcon = catalog2.spell(4).icon;
+    const keys = h(
+      "div",
+      null,
+      h("div", { class: "ecs-cap" }, icon("spark", 13), t("set.flash")),
+      h("div", { class: "ecs-keys", role: "radiogroup" }, ["d", "f"].map((k) => h("button", {
+        type: "button",
+        class: "ecs-key",
+        role: "radio",
+        "aria-checked": String(cfg.flashKey === k),
+        "data-key": k,
+        title: t("set.flashKey", k.toUpperCase()),
+        onclick: () => {
+          applier2.setSettings({ flashKey: k });
+          render();
+        }
+      }, flashIcon && h("img", { src: flashIcon, alt: "", draggable: "false" }), k.toUpperCase())))
+    );
+    return [
+      h("p", { class: "ecs-intro" }, t("set.sec.applyDesc")),
+      power,
+      desc("set.d.apply"),
+      h("div", { class: cfg.enabled ? "" : "ecs-off" }, h("div", { class: "ecs", style: "gap:16px" }, target, keys)),
+      desc("set.d.shortcuts")
+    ];
+  };
+  const moreTab = (cur) => {
     const uMode = updates.mode();
-    const uBuild = updates.build();
     const uChip = (id, label, tip) => h("button", {
       type: "button",
       class: "ecs-chip",
@@ -2691,44 +2993,68 @@ function openSettings({ applier: applier2, catalog: catalog2, filters, source, o
       h("div", { class: "ecs-cap" }, icon("refresh", 13), t("set.updates")),
       h(
         "div",
-        { class: "ecs-chips", role: "group", title: t("set.updatesTip", uBuild.version, t(uBuild.source === "remote" ? "set.updSrcRemote" : "set.updSrcPackaged")) },
+        { class: "ecs-chips", role: "group", title: t("set.updatesTip", cur.version, t(cur.source === "remote" ? "set.updSrcRemote" : "set.updSrcPackaged")) },
         uChip("auto", t("set.updAuto"), t("set.updAutoTip")),
         uChip("packaged", t("set.updPackaged"), t("set.updPackagedTip"))
       ),
-      h(
-        "div",
-        { style: "margin-top: 8px;" },
-        h("button", {
-          type: "button",
-          class: "ecs-chip",
-          onclick: () => {
-            if (typeof window.restartClient === "function") {
-              window.restartClient();
-            }
-          }
-        }, t("set.restartClient"))
-      )
+      desc("set.d.updates")
     );
-    const sect = (id, ico, children) => h(
-      "section",
-      { class: "ecs-sec", "data-section": id, "aria-label": t("set.sec." + id) },
-      h("div", { class: "ecs-sh" }, h("h3", null, icon(ico, 14), t("set.sec." + id)), h("p", { class: "ecs-desc" }, t("set.sec." + id + "Desc"))),
-      ...children.filter(Boolean)
-    );
-    const desc = (key2) => h("p", { class: "ecs-desc" }, t(key2));
     return [
-      top,
-      updNotice,
-      sect("general", "eye", [h("div", { class: "ecs-grid" }, generalMinis)]),
-      sect("data", "swap", [src, desc("set.d.source"), elo, desc("set.d.elo"), patches, regions]),
-      sect("advisor", "spark", [h("div", { class: "ecs-grid" }, advisorMini), desc("set.d.advisor"), masteryRow, desc("set.d.mastery")]),
-      sect("apply", "bolt", [power, desc("set.d.apply"), h("div", { class: cfg.enabled ? "" : "ecs-off" }, h("div", { class: "ecs", style: "gap:16px" }, target, keys)), desc("set.d.shortcuts")]),
-      h("button", { type: "button", class: "ecs-more", "aria-expanded": String(more), "data-act": "more", title: t("set.moreTip"), onclick: () => {
-        more = !more;
+      updatesRow,
+      heading("gear", "more.tools"),
+      arow("simulate", "target", t("set.simulate"), t("more.simulateBody"), () => go(actions.simulate)),
+      isSimulating() && arow("unsimulate", "close", t("set.exit"), t("set.exitTip"), () => {
+        actions.unsimulate();
         render();
-      } }, icon("chevron", 14), t("set.sec.advanced")),
-      more && sect("advanced", "gear", [grid, updatesRow])
+      }),
+      arow("cors", "plug", t("set.conn"), t("more.corsBody"), () => go(actions.cors)),
+      arow("lang", "globe", t("set.lang") + ": " + getLang().toUpperCase(), t("more.langBody"), () => {
+        actions.toggleLanguage();
+        relabel();
+      }),
+      arow("resetpos", "refresh", t("set.resetPos"), t("more.resetBody"), () => actions.resetPanel()),
+      typeof window.restartClient === "function" && arow("restart", "refresh", t("more.restart"), t("more.restartBody"), () => {
+        try {
+          window.restartClient();
+        } catch (e) {
+          log.error("restartClient fall\xF3:", e);
+        }
+      })
     ];
+  };
+  const build = () => {
+    const ses = getSession();
+    const cur = updates.build();
+    const attn = computeAttention({ update: { ...updates.state(), version: cur.version }, session: ses, sourceMode: source.get(), simulating: isSimulating(), seen: seenAtOpen });
+    const plan = ses.loggedIn ? h("div", { class: "ecs-plan", "data-plan": ses.premium ? "premium" : "free", title: ses.email ?? "" }, icon(ses.premium ? "crown" : "user", 14), ses.premium ? t("set.premium") : t("set.free")) : h("button", { type: "button", class: "ecs-plan", "data-plan": "none", title: t("set.enterTip"), onclick: () => goBack(actions.login) }, icon("user", 14), t("set.enter"));
+    const top = h(
+      "div",
+      { class: "ecs-top" },
+      h("div", { class: "ecs-brand" }, icon("gear", 16), "Draftsage", h("span", { class: "ecs-ver", "data-version": cur.version, title: t("set.updatesTip", cur.version, t(cur.source === "remote" ? "set.updSrcRemote" : "set.updSrcPackaged")) }, "v" + cur.version)),
+      plan,
+      ses.loggedIn && h("button", { type: "button", class: "ecs-ib", title: t("set.logout"), "data-act": "logout", onclick: () => go(actions.logout) }, icon("logout", 15))
+    );
+    const newOn = (id) => attn.items.some((i) => i.tab === id && i.kind === "new");
+    const urgentOn = (id) => attn.items.some((i) => (id === "home" || i.tab === id) && i.kind !== "new");
+    const tabs = h("div", { class: "ecs-tabs", role: "tablist", onkeydown: (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) {
+        e.preventDefault();
+        select(TABS[(TABS.indexOf(tab) + d + TABS.length) % TABS.length], true);
+      }
+    } }, TABS.map((id) => h("button", {
+      type: "button",
+      class: "ecs-tab",
+      role: "tab",
+      id: "ecs-tab-" + id,
+      "data-tab": id,
+      "aria-selected": String(tab === id),
+      "aria-controls": "ecs-panel",
+      tabindex: tab === id ? "0" : "-1",
+      onclick: () => select(id)
+    }, icon(TAB_ICON[id], 18), h("span", null, t("tab." + id)), urgentOn(id) ? dot() : newOn(id) ? dot("new") : null)));
+    const body = tab === "data" ? dataTab(ses) : tab === "helpers" ? helpersTab() : tab === "apply" ? applyTab() : tab === "more" ? moreTab(cur) : homeTab(cur, attn);
+    return [top, tabs, h("div", { class: "ecs-panel", id: "ecs-panel", role: "tabpanel", "aria-labelledby": "ecs-tab-" + tab, "data-panel": tab }, body.filter(Boolean))];
   };
   const render = () => box.replaceChildren(...build().filter(Boolean));
   const relabel = () => {
@@ -2737,8 +3063,14 @@ function openSettings({ applier: applier2, catalog: catalog2, filters, source, o
     const b = (_a = handle.el) == null ? void 0 : _a.querySelector(".ec-actions .ec-btn");
     if (b) b.textContent = t("common.done");
   };
-  handle = openDialog({ id: "main", width: 400, body: box, actions: [{ id: "close", label: t("common.done"), variant: "primary" }] });
+  handle = openDialog({ id: "main", width: 420, body: box, actions: [{ id: "close", label: t("common.done"), variant: "primary" }] });
   render();
+  const onUpdate = () => {
+    var _a;
+    if ((_a = handle.el) == null ? void 0 : _a.isConnected) render();
+  };
+  window.addEventListener("draftsage:update-state", onUpdate);
+  handle.result.then(() => window.removeEventListener("draftsage:update-state", onUpdate));
   catalog2.load().then(render).catch(() => {
   });
   return handle;
@@ -6141,6 +6473,92 @@ function setUpdatePrefs(patch) {
   return clean;
 }
 
+// src/application/update-center.js
+var RETRY_MS2 = 5e3;
+function createUpdateCenter({ getBuild, getCheck = () => void 0, reload, busy, ask, schedule = (fn, ms) => setTimeout(fn, ms), emit = () => {
+} }) {
+  let checking = false;
+  let last = null;
+  let asked = null;
+  let waiting = false;
+  const state = () => {
+    const b = getBuild() ?? { version: "?" };
+    const pending = b.pending && compareVersions(b.pending, b.version) === 1 ? b.pending : null;
+    return {
+      version: b.version,
+      source: b.source ?? "packaged",
+      pending,
+      needsReinstall: !!b.needsReinstall,
+      canCheck: typeof getCheck() === "function",
+      checking,
+      last,
+      enabled: b.remoteEnabled !== false && b.mode !== "packaged"
+    };
+  };
+  function maybeAsk() {
+    const s = state();
+    if (!s.pending || asked === s.pending || waiting) return;
+    if (busy()) {
+      waiting = true;
+      schedule(() => {
+        waiting = false;
+        maybeAsk();
+      }, RETRY_MS2);
+      return;
+    }
+    asked = s.pending;
+    emit();
+    ask({ version: s.pending }).then((choice) => {
+      if (choice === "restart") restartNow();
+    }).catch(() => {
+    });
+  }
+  function restartNow() {
+    try {
+      reload();
+    } catch {
+    }
+  }
+  async function checkNow() {
+    const check = getCheck();
+    if (typeof check !== "function" || checking) return last;
+    checking = true;
+    emit();
+    try {
+      last = await check();
+    } catch {
+      last = { status: "error", reason: "red" };
+    }
+    checking = false;
+    emit();
+    maybeAsk();
+    return last;
+  }
+  return { state, maybeAsk, restartNow, checkNow, onLoaderEvent: () => {
+    emit();
+    maybeAsk();
+  } };
+}
+var hooks = { ask: async () => "later", busy: () => false };
+var bindUpdateCenter = (h2) => {
+  hooks = { ...hooks, ...h2 };
+};
+var updateCenter = createUpdateCenter({
+  getBuild: () => {
+    var _a, _b;
+    return ((_b = (_a = window.draftsage) == null ? void 0 : _a.build) == null ? void 0 : _b.call(_a)) ?? { version: "?", remoteEnabled: false };
+  },
+  getCheck: () => {
+    var _a;
+    return (_a = window.draftsage) == null ? void 0 : _a.checkUpdates;
+  },
+  // La misma recarga que hacía a mano con F5: la versión descargada se aplica al arrancar el plugin. No se usa restartClient (cerraría el lobby).
+  reload: () => window.location.reload(),
+  busy: () => hooks.busy(),
+  ask: (info) => hooks.ask(info),
+  emit: () => window.dispatchEvent(new Event("draftsage:update-state"))
+});
+
 // src/presentation/menus.js
 var CONFIG_LINE = "DisableWebSecurity=1";
 function corsSetupMenu() {
@@ -6204,6 +6622,7 @@ function loginMenu() {
         notify.success(t("login.ok"));
         app.resetData();
         app.controller.refresh();
+        window.dispatchEvent(new Event("draftsage:update-state"));
         return { premium: r.premium };
       }
       return r.reason === "network" ? t("login.errNetwork") : t("login.errBad");
@@ -6222,6 +6641,7 @@ async function logoutFlow() {
     logout();
     app.resetData();
     app.controller.refresh();
+    window.dispatchEvent(new Event("draftsage:update-state"));
     notify.success(t("logout.ok"));
   }
 }
@@ -6296,6 +6716,15 @@ function toggleLanguage() {
   setLanguagePref(getLang() === "es" ? "en" : "es");
   window.dispatchEvent(new Event("draftsage:prefs"));
 }
+async function updatePrompt({ version }) {
+  const r = await openDialog({
+    id: "update-prompt",
+    title: t("upd.promptTitle"),
+    body: h("p", null, t("upd.promptMsg", version)),
+    actions: [{ id: "later", label: t("upd.later") }, { id: "restart", label: t("upd.restartNow"), variant: "primary" }]
+  }).result;
+  return r.action === "restart" ? "restart" : "later";
+}
 function mainMenu() {
   return openSettings({
     applier: app.applier,
@@ -6322,6 +6751,13 @@ function mainMenu() {
       return ((_a = app.controller.getState().context) == null ? void 0 : _a.source) === "manual";
     },
     panelEnabled: () => getPanelPrefs().enabled,
+    menu: {
+      seen: () => getMenuPrefs().seen,
+      markSeen: (ids) => {
+        setMenuPrefs({ seen: markSeen(getMenuPrefs().seen, ids) });
+        window.dispatchEvent(new Event("draftsage:update-state"));
+      }
+    },
     updates: {
       mode: () => getUpdatePrefs().mode,
       setMode: (m) => {
@@ -6330,7 +6766,10 @@ function mainMenu() {
       build: () => {
         var _a, _b;
         return ((_b = (_a = window.draftsage) == null ? void 0 : _a.build) == null ? void 0 : _b.call(_a)) ?? { version: "?", source: "packaged" };
-      }
+      },
+      state: () => updateCenter.state(),
+      checkNow: () => updateCenter.checkNow(),
+      restartNow: () => updateCenter.restartNow()
     },
     actions: {
       login: loginMenu,
@@ -6416,6 +6855,30 @@ function statTip(name, stat) {
   if (stat && stat.wpa == null && Number.isFinite(stat.wr)) return t("stat.tipWr", name, stat.wr.toFixed(1), (stat.occurrence ?? 0).toLocaleString(getLang()));
   if (!stat || stat.wpa == null) return name;
   return t("stat.tip", name, fmtWpa(stat.wpa), stat.occurrence.toLocaleString(getLang())) + (stat.share != null ? t("stat.share", Math.round(stat.share * 100)) : "") + (isLowData(stat) ? " \u2014 " + t("lowdata") : "");
+}
+function watchAttention(el, get, { every = 1e4 } = {}) {
+  if (typeof get !== "function") return () => {
+  };
+  const base = el.getAttribute("title") ?? "";
+  const sync = () => {
+    let on = false;
+    try {
+      on = !!get();
+    } catch {
+    }
+    el.setAttribute("data-attn", on ? "1" : "0");
+    el.setAttribute("title", on ? (base ? base + " \u2014 " : "") + t("tab.attn") : base);
+  };
+  const events = ["draftsage:update-state", "draftsage:prefs"];
+  for (const e of events) window.addEventListener(e, sync);
+  const timer = setInterval(() => {
+    if (el.isConnected) sync();
+  }, every);
+  sync();
+  return () => {
+    clearInterval(timer);
+    for (const e of events) window.removeEventListener(e, sync);
+  };
 }
 
 // src/presentation/components/build.js
@@ -7623,7 +8086,7 @@ function webUrl(state, cat) {
   if (((_d = (_c = state.data) == null ? void 0 : _c.meta) == null ? void 0 : _d.source) === "lolalytics") return lolalyticsUrl({ champion: championSlug(cat.champion(c.championId)), lane: laneOfRole2(c.role), opponent: rival ? championSlug(cat.champion(rival)) : null });
   return buildsUrl({ champion: championSlug(cat.champion(c.championId)), role: c.role, opponent: rival ? championSlug(cat.champion(rival)) : null });
 }
-async function mountPanel({ controller: controller2, catalog: catalog2, applier: applier2, live: live2, overlay: overlay2, advisor: advisor2, enemyRoles: enemyRoles2, filters, mastery: mastery2, onEnableApply, onLogin, onMenu }) {
+async function mountPanel({ controller: controller2, catalog: catalog2, applier: applier2, live: live2, overlay: overlay2, advisor: advisor2, enemyRoles: enemyRoles2, filters, mastery: mastery2, onEnableApply, onLogin, onMenu, needsAttention: needsAttention2 }) {
   await whenReady();
   ensureStyle5();
   let lastHidden = null;
@@ -7637,6 +8100,7 @@ async function mountPanel({ controller: controller2, catalog: catalog2, applier:
   const listeners = /* @__PURE__ */ new Set();
   const root = h("div", { class: "ecp", style: "display:none" });
   const fab = h("button", { class: "ecp-fab", type: "button", title: "Draftsage (Ctrl+Shift+E)", onclick: () => reopen() || onMenu() }, "DS");
+  watchAttention(fab, needsAttention2);
   const reopen = () => {
     if (dismissedKey === null) return false;
     dismissedKey = null;
@@ -8319,7 +8783,7 @@ function flashTile(id, root = document) {
   setTimeout(() => tile.classList.remove("ecx-flash"), 1700);
   return true;
 }
-async function mountNative({ panel, controller: controller2, catalog: catalog2, overlay: overlay2, advisor: advisor2, filters, onMenu, root = document }) {
+async function mountNative({ panel, controller: controller2, catalog: catalog2, overlay: overlay2, advisor: advisor2, filters, onMenu, needsAttention: needsAttention2, root = document }) {
   var _a;
   await whenReady();
   ensureStyle7();
@@ -8328,6 +8792,7 @@ async function mountNative({ panel, controller: controller2, catalog: catalog2, 
     picks: h("div", { class: "ecx ecx-picks", "data-ecx": "picks" }),
     launch: h("button", { class: "ecx ecx-launch", type: "button", "data-ecx": "launcher", title: t("nat.launch"), onclick: () => onMenu() }, "DS")
   };
+  watchAttention(el.launch, needsAttention2);
   const sig = { loadout: "", picks: "" };
   let docked = false;
   let warned = false;
@@ -8766,6 +9231,25 @@ async function mountScouting({ bans: bans2, catalog: catalog2, root = document }
   };
 }
 
+// src/application/attention.js
+function currentAttention() {
+  var _a;
+  return computeAttention({
+    update: updateCenter.state(),
+    session: sessionInfo(),
+    sourceMode: getSourcePrefs().mode,
+    simulating: ((_a = app.controller.getState().context) == null ? void 0 : _a.source) === "manual",
+    seen: getMenuPrefs().seen
+  });
+}
+var needsAttention = () => {
+  try {
+    return currentAttention().urgent;
+  } catch {
+    return false;
+  }
+};
+
 // src/application/bootstrap.js
 window.draftsage = Object.assign(window.draftsage ?? {}, {
   menu: () => mainMenu(),
@@ -8804,6 +9288,13 @@ window.draftsage = Object.assign(window.draftsage ?? {}, {
 });
 function watchUpdates() {
   var _a, _b;
+  bindUpdateCenter({
+    ask: updatePrompt,
+    busy: () => {
+      const st = app.controller.getState();
+      return st.status !== "idle" && !!st.context;
+    }
+  });
   const build = (_b = (_a = window.draftsage) == null ? void 0 : _a.build) == null ? void 0 : _b.call(_a);
   if ((build == null ? void 0 : build.source) === "remote" && build.version !== getUpdatePrefs().lastNotified) {
     setUpdatePrefs({ lastNotified: build.version });
@@ -8811,19 +9302,27 @@ function watchUpdates() {
   }
   window.addEventListener("draftsage:update", (e) => {
     const d = e.detail ?? {};
-    if (d.kind === "downloaded") notify.success(t("upd.ready", d.version));
-    else if (d.kind === "reinstall") notify.error(t("upd.reinstall"));
+    if (d.kind === "downloaded") {
+      const st = app.controller.getState();
+      if (st.status !== "idle" && !!st.context) notify.success(t("upd.ready", d.version));
+      updateCenter.onLoaderEvent();
+    } else if (d.kind === "reinstall") {
+      notify.error(t("upd.reinstall"));
+      window.dispatchEvent(new Event("draftsage:update-state"));
+    }
   });
+  updateCenter.maybeAsk();
 }
 async function start() {
   initLanguage();
   log.info("plugin cargado | men\xFA: draftsage.menu() o Ctrl+Shift+E");
+  watchUpdates();
   if (!await ensureApiAccess()) {
     log.warn("sin acceso a la API; a la espera de que el usuario configure Pengu");
     return;
   }
   const openLogin = () => loginMenu();
-  mountPanel({ controller: app.controller, catalog: app.catalog, applier: app.applier, live: app.live, overlay: app.overlay, advisor: app.advisor, enemyRoles: app.enemyRoles, filters: app.pickFilters, mastery: app.mastery, onEnableApply: enableApplyFlow, onLogin: openLogin, onMenu: () => mainMenu() }).then((panel) => mountNative({ panel, controller: app.controller, catalog: app.catalog, overlay: app.overlay, advisor: app.advisor, filters: app.pickFilters, onMenu: () => mainMenu() }).catch((e) => log.error("no se pudo montar la interfaz integrada (sigue el panel flotante):", e))).catch((e) => log.error("no se pudo montar el panel:", e));
+  mountPanel({ controller: app.controller, catalog: app.catalog, applier: app.applier, live: app.live, overlay: app.overlay, advisor: app.advisor, enemyRoles: app.enemyRoles, filters: app.pickFilters, mastery: app.mastery, onEnableApply: enableApplyFlow, onLogin: openLogin, onMenu: () => mainMenu(), needsAttention }).then((panel) => mountNative({ panel, controller: app.controller, catalog: app.catalog, overlay: app.overlay, advisor: app.advisor, filters: app.pickFilters, onMenu: () => mainMenu(), needsAttention }).catch((e) => log.error("no se pudo montar la interfaz integrada (sigue el panel flotante):", e))).catch((e) => log.error("no se pudo montar el panel:", e));
   mountOverlay({ overlay: app.overlay, catalog: app.catalog, getPrefs: getOverlayPrefs, filters: app.pickFilters, inSelection: () => {
     const st = app.controller.getState();
     return st.status !== "idle" && !!st.context && st.context.phase !== "game";
@@ -8842,7 +9341,6 @@ async function start() {
   app.enemyRoles.start();
   app.mastery.start();
   app.pickFilters.start();
-  watchUpdates();
   log.info("listo: se mostrar\xE1 la recomendaci\xF3n al entrar en Champion Select");
 }
 export {
