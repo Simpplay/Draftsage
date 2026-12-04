@@ -77,13 +77,21 @@ try {
   // atajo de teclado
   await page.keyboard.press('Control+Shift+E'); await page.waitForSelector('.ec-modal')
   ok((await page.getAttribute('.ecs-plan', 'data-plan')) === 'free', 'Ctrl+Shift+E abre los ajustes (cuenta gratuita)')
-  // orden (docs/UX-SPEC.md §13): General → Datos (Elo, parches, regiones) → Consejero → Aplicación (Aplicar, runas, Destello) → «Avanzado» plegado
-  const order = await page.$$eval('.ec-modal [data-act=power], .ec-modal [data-target], .ec-modal [data-key], .ec-modal [data-tier], .ec-modal [data-patch], .ec-modal [data-region], .ec-modal [data-act=more]',
-    (a) => a.map((e) => e.dataset.act || e.dataset.target || e.dataset.key || (e.dataset.tier ? 't' + e.dataset.tier : e.dataset.patch ? 'p' + e.dataset.patch : 'r' + e.dataset.region)))
-  ok(order.join() === 'tauto,t3,t4,t5,t6,t7,pauto,p0,p1,p2,rall,rpick,power,own,current,d,f,more', 'cinco categorías en orden; «Avanzado» al final: ' + order.join())
-  ok((await page.$$eval('.ec-modal [data-section]', (a) => a.map((e) => e.dataset.section))).join() === 'general,data,advisor,apply', 'secciones General, Datos, Consejero y Aplicación (Avanzado plegado)')
-  ok((await page.$('[data-act=simulate]')) === null, 'simular un matchup está oculto en «Más»')
-  ok((await page.$$('.ec-modal .ecs-desc')).length >= 8, 'cada categoría y los controles clave llevan una descripción breve visible (no solo tooltip)')
+  // Pestañas del menú: Inicio · Datos · Ayudas · Aplicar · Más. Abre en Inicio; cada pestaña muestra solo lo suyo.
+  const tabIds = () => page.$$eval('.ec-modal [role=tab]', (a) => a.map((e) => e.dataset.tab))
+  const ctl = (sel) => page.$$eval(sel, (a) => a.map((e) => e.dataset.act || e.dataset.target || e.dataset.key || (e.dataset.tier ? 't' + e.dataset.tier : e.dataset.patch ? 'p' + e.dataset.patch : 'r' + e.dataset.region)))
+  ok((await tabIds()).join() === 'home,data,helpers,apply,more', 'cinco pestañas en orden')
+  ok((await page.getAttribute('[data-tab=home]', 'aria-selected')) === 'true' && (await page.getAttribute('[data-panel=home]', 'role')) === 'tabpanel', 'el menú abre en Inicio')
+  ok((await page.$('[data-act=simulate]')) === null && (await page.$('[data-key]')) === null, 'Inicio no muestra los controles de otras pestañas')
+  ok((await page.$$('.ec-modal [role=switch]')).length === 2 && (await page.textContent('[data-act=panel] .ecs-state')) === 'Activado', 'Inicio: interruptores con su estado escrito')
+  await page.click('[data-tab=data]')
+  ok((await ctl('.ec-modal [data-tier], .ec-modal [data-patch], .ec-modal [data-region]')).join() === 'tauto,t3,t4,t5,t6,t7,pauto,p0,p1,p2,rall,rpick', 'Datos: Elo, parches y regiones en orden')
+  ok((await page.$$('.ec-modal .ecs-desc')).length >= 3, 'Datos: los controles llevan una descripción breve visible (no solo tooltip)')
+  await page.click('[data-tab=apply]')
+  ok((await ctl('.ec-modal [data-act=power], .ec-modal [data-target], .ec-modal [data-key]')).join() === 'power,own,current,d,f', 'Aplicar: interruptor, destino de las runas y Destello en orden')
+  await page.click('[data-tab=more]')
+  ok((await page.$('[data-act=simulate]')) !== null && (await page.$('[data-act=cors]')) !== null, 'simular y la conexión viven en «Más»')
+  await page.click('[data-tab=apply]')
   // ajustes en vivo: destino y tecla de Destello
   ok((await page.getAttribute('[data-key=f]', 'aria-checked')) === 'true', 'Destello en F por defecto')
   await page.click('[data-key=d]')
@@ -93,6 +101,7 @@ try {
   await page.click('[data-target=own]'); await page.click('[data-key=f]')
 
   // filtros de datos: rango de Elo y de parches (el panel de Kai'Sa está abierto: cambiar un filtro lo vuelve a consultar)
+  await page.click('[data-tab=data]')
   const filt = () => page.evaluate(() => window.DataStore.get('draftsage/filters'))
   const tiersSent = () => page.evaluate(() => window.__net.filter((n) => n.body?.commonFilters?.leagueTiers).map((n) => n.body.commonFilters.leagueTiers.join()).pop())
   ok((await page.getAttribute('[data-tier=auto]', 'aria-pressed')) === 'true' && (await page.getAttribute('[data-patch=auto]', 'aria-pressed')) === 'true', 'Elo y parches empiezan en automático')
@@ -127,7 +136,7 @@ try {
   ok(JSON.stringify((await filt()).regions) === '[]' && (await page.getAttribute('[data-region=all]', 'aria-pressed')) === 'true', '«Todas» restablece las regiones')
   await page.click('[data-region=pick]') // vuelve a plegar la lista
   await page.screenshot({ path: shots + '/menu.png' })
-  await page.click('[data-act=more]'); await page.click('[data-act=simulate]'); await page.waitForSelector('input[name=champion]')
+  await page.click('[data-tab=more]'); await page.click('[data-act=simulate]'); await page.waitForSelector('input[name=champion]')
   await page.fill('input[name=champion]', 'zzz'); await page.click('.ec-btn.ec-primary')
   await page.waitForFunction(() => /No encuentro/.test(document.querySelector('.ec-status')?.textContent ?? ''))
   ok(true, 'simulación: campeón desconocido → error')
@@ -217,12 +226,13 @@ try {
 
   // idioma: inglés desde los ajustes (el panel cambia también) y de vuelta
   await page.keyboard.press('Control+Shift+E'); await page.waitForSelector('.ec-modal')
-  await page.click('[data-act=more]'); await page.click('[data-act=lang]')
+  await page.click('[data-tab=more]'); await page.click('[data-act=lang]')
+  await page.click('[data-tab=apply]')
   ok((await page.getAttribute('[data-act=power]', 'title')).startsWith('Apply') && (await page.textContent('.ec-actions .ec-btn')) === 'Done', 'ajustes en inglés')
   ok((await page.getAttribute('.ecp-head [data-act=web]', 'title')) === 'Open on coachless.gg' && (await page.getAttribute('[data-act=pin]', 'title')).startsWith('Pin'), 'el panel cambia a inglés al instante')
   ok((await page.evaluate(() => DataStore.get('draftsage/panel').lang)) === 'en' && (await page.textContent('.ecp-role')) === 'ADC', 'el idioma se guarda')
   await page.screenshot({ path: shots + '/panel-en.png' })
-  await page.click('[data-act=lang]')
+  await page.click('[data-tab=more]'); await page.click('[data-act=lang]')
   ok((await page.getAttribute('.ecp-head [data-act=web]', 'title')) === 'Ver en coachless.gg', 'y de vuelta a español')
   await page.click('.ec-actions .ec-btn'); await page.waitForSelector('.ec-modal', { state: 'detached' })
   await page.screenshot({ path: shots + '/panel-alternativas.png' })

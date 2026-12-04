@@ -78,9 +78,9 @@ try {
 
   // 2) activarlo pasa por el aviso; cancelar no activa
   await page.click('.ecp-fab'); await page.waitForSelector('.ecs')
-  await page.click('.ecs-more'); await page.waitForSelector('.ecs-mini[data-act=advisor]')
-  ok(await page.$('.ecs-mini[data-act=advisor][aria-pressed=false]') !== null, 'ajustes: el interruptor del consejero aparece apagado')
-  await page.click('.ecs-mini[data-act=advisor]'); await page.waitForSelector('.ec-modal .ec-btn.ec-primary')
+  await page.click('[data-tab=helpers]'); await page.waitForSelector('[data-act=advisor]')
+  ok(await page.$('[data-act=advisor][aria-checked=false]') !== null, 'ajustes: el interruptor del consejero aparece apagado')
+  await page.click('[data-act=advisor]'); await page.waitForSelector('.ec-modal .ec-btn.ec-primary')
   const msg = await page.textContent('.ec-modal')
   ok(/iTero/.test(msg) && /tercero/.test(msg) && /Riot ID/.test(msg) && /bajo tu responsabilidad/.test(msg), 'el aviso explica qué se envía, a quién y el riesgo')
   await page.click('.ec-modal .ec-btn:not(.ec-primary)')
@@ -88,14 +88,14 @@ try {
   ok(iteroReqs.length === 0 && !(await page.evaluate(() => window.DataStore.get('draftsage/advisor')?.enabled)), 'cancelar el aviso no activa nada')
   // aceptar
   await page.keyboard.press('Control+Shift+E'); await page.waitForSelector('.ecs')
-  await page.click('.ecs-more')
+  await page.click('[data-tab=more]')
   // actualizaciones (loader): «Auto» por defecto; «Solo incluida» se guarda y se puede volver a «Auto»
   ok((await page.getAttribute('[data-updates=auto]', 'aria-pressed')) === 'true' && (await page.getAttribute('[data-updates=packaged]', 'aria-pressed')) === 'false', 'actualizaciones: «Auto» por defecto')
   await page.click('[data-updates=packaged]')
   ok((await page.evaluate(() => window.DataStore.get('draftsage/updates').mode)) === 'packaged' && (await page.getAttribute('[data-updates=packaged]', 'aria-pressed')) === 'true', 'actualizaciones: «Solo incluida» se guarda')
   await page.click('[data-updates=auto]')
   ok((await page.evaluate(() => window.DataStore.get('draftsage/updates').mode)) === 'auto', 'actualizaciones: vuelve a «Auto»')
-  await page.click('.ecs-mini[data-act=advisor]')
+  await page.click('[data-tab=helpers]'); await page.click('[data-act=advisor]')
   await page.waitForSelector('.ec-modal .ec-btn.ec-primary'); await page.click('.ec-modal .ec-btn.ec-primary')
   await page.waitForSelector('.ecp-adv[data-advisor=ready]', { timeout: 20000 })
   ok(await page.evaluate(() => window.DataStore.get('draftsage/advisor').enabled) === true, 'aceptar activa y guarda solo el interruptor y los pesos')
@@ -180,7 +180,7 @@ try {
 
   // 8) apagarlo desde Ajustes: desaparece y no vuelve a pedir
   await page.keyboard.press('Control+Shift+E'); await page.waitForSelector('.ecs')
-  await page.click('.ecs-more'); await page.click('.ecs-mini[data-act=advisor]')
+  await page.click('[data-tab=helpers]'); await page.click('[data-act=advisor]')
   await page.waitForFunction(() => !document.querySelector('.ecp-adv[data-advisor]'), null, { timeout: 5000 })
   ok(await page.evaluate(() => window.DataStore.get('draftsage/advisor').enabled) === false, 'apagar es inmediato y se guarda')
 } catch (e) { fail++; console.log('EXCEPCIÓN:', e.message); await page.screenshot({ path: shots + '/advisor-fail.png' }).catch(() => {}) }

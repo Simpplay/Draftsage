@@ -161,3 +161,17 @@ export function setClashPrefs(patch) {
   try { DataStore.set(CLASH_KEY, next) } catch {}
   return next
 }
+
+// Menú principal: qué novedades ya vio el usuario (ids de domain/menu.js NEW_FEATURES). Solo ids; el DataStore es compartido y sin cifrar.
+const MENU_KEY = 'draftsage/menu'
+export function getMenuPrefs() {
+  let o = null
+  try { o = DataStore.get(MENU_KEY, {}) } catch {}
+  return { seen: Array.isArray(o?.seen) ? o.seen.filter((x) => typeof x === 'string').slice(-50) : [] }
+}
+export function setMenuPrefs(patch) {
+  const next = { ...getMenuPrefs(), ...patch }
+  const clean = { seen: Array.isArray(next.seen) ? next.seen.filter((x) => typeof x === 'string').slice(-50) : [] }
+  try { DataStore.set(MENU_KEY, clean) } catch {}
+  return clean
+}

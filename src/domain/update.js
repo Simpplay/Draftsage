@@ -31,6 +31,15 @@ export const manifestUrl = (repo) => `https://cdn.jsdelivr.net/gh/${repo}/dist/m
 export const fileUrl = (repo, version, name) => `https://cdn.jsdelivr.net/gh/${repo}@v${version}/dist/${name}`
 
 /**
+ * Dónde mirar el manifiesto, por orden. GitHub «raw» se actualiza en minutos; jsDelivr puede servir el anterior hasta ~12 h, así que
+ * solo con jsDelivr un release recién publicado tardaba horas en verse. Da igual cuál responda: el manifiesto se verifica con la firma y
+ * el updater se queda con la versión MÁS ALTA de las que verifican (el anti-rollback sigue valiendo).
+ */
+export const manifestUrls = (repo) => [`https://raw.githubusercontent.com/${repo}/main/dist/manifest.json`, manifestUrl(repo)]
+/** Dónde pedir el paquete de una versión, por orden (la integridad la fija el hash del manifiesto firmado, no el origen). */
+export const fileUrls = (repo, version, name) => [fileUrl(repo, version, name), `https://raw.githubusercontent.com/${repo}/v${version}/dist/${name}`]
+
+/**
  * El manifiesto publicado es un sobre `{ payload, signature }`: `payload` es el JSON del manifiesto como TEXTO (los mismos bytes que se
  * firmaron, sin recanonicalizar) y `signature` la firma ECDSA P-256 en base64 (r‖s, 64 bytes).
  * @returns {{payload:string, signature:string}|null}

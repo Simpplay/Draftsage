@@ -4,12 +4,14 @@ import { needsLogin } from '../domain/sources.js'
 import { ensureApiAccess } from './ensure-api-access.js'
 import { restoreSession } from './session.js'
 import { app } from './app.js'
-import { enableApplyFlow, loginMenu, mainMenu, resetPanelPosition, simulateMenu } from '../presentation/menus.js'
+import { enableApplyFlow, loginMenu, mainMenu, resetPanelPosition, simulateMenu, updatePrompt } from '../presentation/menus.js'
 import { mountPanel } from '../presentation/panel.js'
 import { mountOverlay, probeGrid } from '../presentation/overlay.js'
 import { mountNative, probeNative } from '../presentation/native.js'
 import { mountScouting } from '../presentation/components/scouting.js'
 import { notify } from '../presentation/ui.js'
+import { bindUpdateCenter, updateCenter } from './update-center.js'
+import { needsAttention } from './attention.js'
 import { getUpdatePrefs, setUpdatePrefs } from './update-prefs.js'
 import { t } from '../shared/i18n.js'
 import { log } from '../shared/logger.js'
@@ -43,7 +45,13 @@ window.draftsage = Object.assign(window.draftsage ?? {}, {
 })
 
 // Avisos de actualización. `window.draftsage.build()` y el evento `draftsage:update` los pone el loader (application/loader.js).
+// Al llegar una versión descargada se pregunta «¿reiniciar ya?» (application/update-center.js); si el usuario está en una selección o una
+// partida se espera a que termine, y mientras tanto el botón DS lleva un puntito.
 function watchUpdates() {
+  bindUpdateCenter({
+    ask: updatePrompt,
+    busy: () => { const st = app.controller.getState(); return st.status !== 'idle' && !!st.context },
+  })
   const build = window.draftsage?.build?.()
   if (build?.source === 'remote' && build.version !== getUpdatePrefs().lastNotified) {
     setUpdatePrefs({ lastNotified: build.version })
@@ -51,14 +59,22 @@ function watchUpdates() {
   }
   window.addEventListener('draftsage:update', (e) => {
     const d = e.detail ?? {}
-    if (d.kind === 'downloaded') notify.success(t('upd.ready', d.version))
-    else if (d.kind === 'reinstall') notify.error(t('upd.reinstall'))
+    if (d.kind === 'downloaded') {
+      const st = app.controller.getState()
+      if (st.status !== 'idle' && !!st.context) notify.success(t('upd.ready', d.version))
+      updateCenter.onLoaderEvent()
+    } else if (d.kind === 'reinstall') {
+      notify.error(t('upd.reinstall'))
+      window.dispatchEvent(new Event('draftsage:update-state'))
+    }
   })
+  updateCenter.maybeAsk() // por si la versión ya estaba descargada antes de escuchar
 }
 
 export async function start() {
   initLanguage() // antes de abrir ninguna pantalla: los textos salen en el idioma elegido (o el del cliente)
   log.info('plugin cargado | menú: draftsage.menu() o Ctrl+Shift+E')
+  watchUpdates() // antes de nada: el aviso de actualización no depende de que la API responda
 
   if (!(await ensureApiAccess())) {
     log.warn('sin acceso a la API; a la espera de que el usuario configure Pengu')
@@ -67,10 +83,10 @@ export async function start() {
 
   // El panel y el botón DS se montan siempre: sin sesión, el panel ofrece iniciar sesión.
   const openLogin = () => loginMenu()
-  mountPanel({ controller: app.controller, catalog: app.catalog, applier: app.applier, live: app.live, overlay: app.overlay, advisor: app.advisor, enemyRoles: app.enemyRoles, filters: app.pickFilters, mastery: app.mastery, onEnableApply: enableApplyFlow, onLogin: openLogin, onMenu: () => mainMenu() })
+  mountPanel({ controller: app.controller, catalog: app.catalog, applier: app.applier, live: app.live, overlay: app.overlay, advisor: app.advisor, enemyRoles: app.enemyRoles, filters: app.pickFilters, mastery: app.mastery, onEnableApply: enableApplyFlow, onLogin: openLogin, onMenu: () => mainMenu(), needsAttention })
     // Interfaz integrada en el Champion Select del cliente: botones nativos que abren el panel como popover anclado. Si falla o el DOM no se
     // reconoce, el panel flotante sigue funcionando solo.
-    .then((panel) => mountNative({ panel, controller: app.controller, catalog: app.catalog, overlay: app.overlay, advisor: app.advisor, filters: app.pickFilters, onMenu: () => mainMenu() })
+    .then((panel) => mountNative({ panel, controller: app.controller, catalog: app.catalog, overlay: app.overlay, advisor: app.advisor, filters: app.pickFilters, onMenu: () => mainMenu(), needsAttention })
       .catch((e) => log.error('no se pudo montar la interfaz integrada (sigue el panel flotante):', e)))
     .catch((e) => log.error('no se pudo montar el panel:', e))
   mountOverlay({ overlay: app.overlay, catalog: app.catalog, getPrefs: getOverlayPrefs, filters: app.pickFilters, inSelection: () => { const st = app.controller.getState(); return st.status !== 'idle' && !!st.context && st.context.phase !== 'game' } })
@@ -95,6 +111,5 @@ export async function start() {
   app.enemyRoles.start() // línea de cada rival (manual o deducida)
   app.mastery.start()    // maestría del jugador (no hace nada mientras esté apagada)
   app.pickFilters.start() // re-emite los cambios de datos a la interfaz de filtros
-  watchUpdates()          // avisa de versiones nuevas (descargadas o que exigen reinstalar)
   log.info('listo: se mostrará la recomendación al entrar en Champion Select')
 }

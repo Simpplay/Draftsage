@@ -30,3 +30,23 @@ export function statTip(name, stat) {
     (stat.share != null ? t('stat.share', Math.round(stat.share * 100)) : '') +
     (isLowData(stat) ? ' — ' + t('lowdata') : '')
 }
+
+/**
+ * Marca un botón con un puntito rojo (`data-attn="1"`, ver theme.js) mientras `get()` sea verdadero, y lo añade a su tooltip.
+ * Se repinta con los eventos del plugin y cada 10 s (la sesión o la fuente pueden cambiar sin evento).
+ */
+export function watchAttention(el, get, { every = 10000 } = {}) {
+  if (typeof get !== 'function') return () => {}
+  const base = el.getAttribute('title') ?? ''
+  const sync = () => {
+    let on = false
+    try { on = !!get() } catch {}
+    el.setAttribute('data-attn', on ? '1' : '0')
+    el.setAttribute('title', on ? (base ? base + ' — ' : '') + t('tab.attn') : base)
+  }
+  const events = ['draftsage:update-state', 'draftsage:prefs']
+  for (const e of events) window.addEventListener(e, sync)
+  const timer = setInterval(() => { if (el.isConnected) sync() }, every)
+  sync()
+  return () => { clearInterval(timer); for (const e of events) window.removeEventListener(e, sync) }
+}

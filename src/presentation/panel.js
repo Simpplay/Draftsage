@@ -29,7 +29,7 @@
 
 import { ensureTheme } from './theme.js'
 import { h, whenReady, openExternal } from './ui.js'
-import { fmtN, fmtWpa, known, line, pic, signed, statTip } from './components/common.js'
+import { fmtN, fmtWpa, known, line, pic, signed, statTip, watchAttention } from './components/common.js'
 import { runePage, runeSummary } from './components/build.js'
 import { draftSummaryBlock, teamContextBlock } from './components/draft.js'
 import { buildDraftSummary } from '../domain/draft-summary.js'
@@ -582,7 +582,7 @@ function webUrl(state, cat) {
  * onEnableApply(): pide al usuario aceptar el aviso de «Aplicar»; devuelve Promise<boolean>.
  * Devuelve { destroy }.
  */
-export async function mountPanel({ controller, catalog, applier, live, overlay, advisor, enemyRoles, filters, mastery, onEnableApply, onLogin, onMenu }) {
+export async function mountPanel({ controller, catalog, applier, live, overlay, advisor, enemyRoles, filters, mastery, onEnableApply, onLogin, onMenu, needsAttention }) {
   await whenReady()
   ensureStyle()
   let lastHidden = null
@@ -600,6 +600,7 @@ export async function mountPanel({ controller, catalog, applier, live, overlay, 
 
   const root = h('div', { class: 'ecp', style: 'display:none' })
   const fab = h('button', { class: 'ecp-fab', type: 'button', title: 'Draftsage (Ctrl+Shift+E)', onclick: () => reopen() || onMenu() }, 'DS')
+  watchAttention(fab, needsAttention) // puntito rojo: hay una actualización lista o falta iniciar sesión
   // El botón DS reabre el panel si se cerró con ×; si ya está visible, abre el menú.
   const reopen = () => {
     if (dismissedKey === null) return false

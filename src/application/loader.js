@@ -1,9 +1,13 @@
 // draftsage/src/application/loader.js — LOADER: decide qué código ejecuta el plugin y lo arranca. Lo invoca index.js.
 //
-// Orden de arranque (nunca bloquea ni depende de la red):
+// Orden de arranque (la red solo puede retrasarlo COLD_CHECK_MS como máximo):
 //   1. modo «packaged» o sin claves de confianza → código incluido en el plugin (src/application/bootstrap.js).
-//   2. modo «auto» → si hay una versión descargada y TODAVÍA verifica (firma + hash), se ejecuta esa; si no, el código incluido.
-//   3. en segundo plano busca una versión nueva; si la descarga y verifica, se aplica en el SIGUIENTE arranque (aviso por evento).
+//   2. modo «auto» → si hay una versión descargada y TODAVÍA verifica (firma + hash), se ejecuta esa.
+//   3. modo «auto» sin versión guardada (primer arranque, o el cliente borró su almacén al cerrarse: pasaba y por eso «cerrar y abrir» no
+//      actualizaba) → se mira ya la red unos segundos y, si hay una versión nueva verificada, se ejecuta esa misma en este arranque.
+//   4. si no, el código incluido.
+//   5. en segundo plano se busca una versión nueva (cada hora, o a petición con draftsage.checkUpdates()); si se descarga y verifica, se
+//      avisa por evento y se aplica al recargar el cliente.
 // Si la versión remota falla al cargarla (sintaxis, import) se usa la incluida en el momento; si falla al arrancar (start lanza) se marca
 // como defectuosa y el siguiente arranque vuelve al código incluido. No hay doble arranque: un start() a medias deja efectos en el DOM.
 //
@@ -11,6 +15,7 @@
 
 import { createUpdater } from './updater.js'
 import { getUpdatePrefs } from './update-prefs.js'
+import { compareVersions } from '../domain/update.js'
 import { LOADER_API, PUBLIC_KEYS, UPDATE_REPO } from '../infrastructure/update/config.js'
 import { byteLength, sha256Hex, verifyWithAny } from '../infrastructure/update/crypto.js'
 import { createIdbStore } from '../infrastructure/update/store.js'
@@ -19,7 +24,8 @@ import { VERSION } from '../shared/version.js'
 import { log } from '../shared/logger.js'
 
 const FIRST_CHECK_MS = 8000
-const RECHECK_MS = 6 * 60 * 60 * 1000
+const RECHECK_MS = 60 * 60 * 1000
+const COLD_CHECK_MS = 5000
 
 function realDeps() {
   return {
@@ -51,6 +57,7 @@ export async function run(deps = realDeps()) {
     let cached = null
     try {
       cached = await updater.loadVerified()
+      if (!cached) cached = (await withTimeout(updater.check({ keep: true }), COLD_CHECK_MS))?.bundle ?? null
       if (cached) {
         app = await importRemote(cached.source)
         if (typeof app?.start !== 'function') throw new Error('el paquete no exporta start()')
@@ -71,7 +78,11 @@ export async function run(deps = realDeps()) {
   }
   app ??= await importPackaged()
 
-  if (prefs.mode === 'auto' && info.remoteEnabled) scheduleChecks({ updater, info, emit, schedule })
+  if (prefs.mode === 'auto' && info.remoteEnabled) {
+    const checkNow = createChecker({ updater, info, emit })
+    window.draftsage.checkUpdates = checkNow // «Buscar actualizaciones» de Ajustes
+    schedule(async function tick() { try { await checkNow() } finally { schedule(tick, RECHECK_MS) } }, FIRST_CHECK_MS)
+  }
 
   log.info('versión', info.version, '(' + info.source + ')')
   try {
@@ -85,13 +96,27 @@ export async function run(deps = realDeps()) {
   }
 }
 
-function scheduleChecks({ updater, info, emit, schedule }) {
+/** Espera como máximo `ms`: si se pasa devuelve null (la promesa original sigue en segundo plano, sin efectos). */
+function withTimeout(promise, ms) {
+  return new Promise((resolve) => { const t = setTimeout(() => resolve(null), ms); promise.then((v) => { clearTimeout(t); resolve(v) }, () => { clearTimeout(t); resolve(null) }) })
+}
+
+/** Comprobación de actualizaciones (periódica o a petición). Avisa por evento una sola vez por versión y comparte la petición en curso. */
+function createChecker({ updater, info, emit }) {
   let notified = null
-  const tick = async () => {
+  let inflight = null
+  const once = async () => {
     const r = await updater.check()
-    if (r.status === 'downloaded' && r.version !== notified) { notified = r.version; info.pending = r.version; emit({ kind: 'downloaded', version: r.version }) }
-    else if (r.status === 'skip' && r.reason === 'loader-too-old' && notified !== 'reinstall') { notified = 'reinstall'; info.needsReinstall = true; emit({ kind: 'reinstall', version: r.version }) }
-    schedule(tick, RECHECK_MS)
+    // «same» = ya está guardada pero este arranque corre otra más antigua (se guardó tras el arranque, p. ej. una comprobación que tardó): también está pendiente.
+    const stored = r.status === 'downloaded' || (r.status === 'skip' && r.reason === 'same' && compareVersions(r.version, info.version) === 1)
+    if (stored) {
+      info.pending = r.version
+      if (r.version !== notified) { notified = r.version; emit({ kind: 'downloaded', version: r.version }) }
+    } else if (r.status === 'skip' && r.reason === 'loader-too-old') {
+      info.needsReinstall = true
+      if (notified !== 'reinstall') { notified = 'reinstall'; emit({ kind: 'reinstall', version: r.version }) }
+    }
+    return { status: r.status, reason: r.reason, version: r.version, pending: info.pending, needsReinstall: info.needsReinstall }
   }
-  schedule(tick, FIRST_CHECK_MS)
+  return () => (inflight ??= once().finally(() => { inflight = null }))
 }

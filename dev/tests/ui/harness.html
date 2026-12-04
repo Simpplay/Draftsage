@@ -25,6 +25,8 @@ window.__rankedTier = 'EMERALD'
 const realFetch = window.fetch.bind(window)
 window.fetch = async (url, init = {}) => {
   url = String(url); const body = init.body ? JSON.parse(init.body) : null
+  // Origen de las actualizaciones: las pruebas nunca salen a la red real (el loader mira ahí al arrancar). Cada prueba puede fijar window.__updateFetch.
+  if (/raw\.githubusercontent\.com|cdn\.jsdelivr\.net/.test(url)) return window.__updateFetch ? window.__updateFetch(url) : new Response('', { status: 404 })
   if (url.startsWith('/lol-')) {
     await new Promise((r) => setTimeout(r, 20))
     const method = (init.method || 'GET').toUpperCase()

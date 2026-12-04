@@ -59,6 +59,7 @@ try {
 
   // Fuente → Coachless desde los ajustes: sin sesión pasa a «necesita login»
   await page.click('.ecp-fab'); await page.waitForSelector('.ecs')
+  await page.click('[data-tab=data]')
   ok(await page.$('.ecs-chip[data-source=lolalytics][aria-pressed=true]') !== null, 'ajustes: LoLalytics seleccionado')
   await page.click('.ecs-chip[data-source=coachless]')
   ok(await page.evaluate(() => window.DataStore.get('draftsage/source').mode) === 'coachless', 'cambiar de fuente se guarda')
