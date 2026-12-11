@@ -1,4 +1,4 @@
 {
-  "payload": "{\"schema\":1,\"name\":\"draftsage\",\"version\":\"1.0.13\",\"minLoader\":1,\"createdAt\":\"2026-12-04T17:23:06.961Z\",\"files\":{\"app.js\":{\"sha256\":\"68e77c5a7e00a48eaad76153e330c7d09f8f4fd0bbb9e9792af2b40613ad992d\",\"size\":443440}}}",
-  "signature": "jAXSIVTqBpFZkZ3ug/bVUAu9G7qV7sbNZtQo5IGj4nFW3WidvZFRwFzhFHSA4ZOKqh8FKH5pHHwSwZM/7HMtnQ=="
+  "payload": "{\"schema\":1,\"name\":\"draftsage\",\"version\":\"1.0.14\",\"minLoader\":1,\"createdAt\":\"2026-12-11T06:20:26.122Z\",\"files\":{\"app.js\":{\"sha256\":\"1f8dae488fa9f0c91498cfda26c4a56487bdc99b18812c31c77738247a870611\",\"size\":464012}}}",
+  "signature": "X37hcbwGM+Q22PBq3udgEXO3DCne/Ji+vnXaqLkPGuLbkVqcS8nXY/NJ6zh0faxISChK8vaLkZZwsmT8gcW/cw=="
 }

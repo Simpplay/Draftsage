@@ -1,4 +1,4 @@
-/* draftsage v1.0.13 — generado por dev/tools/release.mjs; no editar */
+/* draftsage v1.0.14 — generado por dev/tools/release.mjs; no editar */
 
 // src/shared/strings.js
 var es = {
@@ -51,6 +51,43 @@ var es = {
   "nat.picksNone": "A\xFAn sin sugerencias: revela a tu rival o activa el consejero (Ajustes \u2192 M\xE1s)",
   "nat.notInGrid": "No est\xE1 a la vista en la cuadr\xEDcula: despl\xE1zate o usa el buscador",
   "nat.launch": "Draftsage: ajustes (Ctrl+Shift+E)",
+  "x.banTip": "Ban rate {0}% (m\xE1s baneados de tu l\xEDnea)",
+  "x.preview": "Aplicar\xEDa: {0} ({1} + {2})",
+  "x.previewSpells": "Hechizos: {0}",
+  "set.x.banhint": "Sugerir bans",
+  "set.x.banhintBody": "En tu turno de ban, marca en rojo los 3 m\xE1s baneados de tu l\xEDnea. No banea por ti.",
+  "set.x.urgent": "Avisar si el tiempo se acaba",
+  "set.x.urgentBody": "\u26A1 pulsa en los \xFAltimos 10 s si no aplicaste la recomendaci\xF3n (no aplica nada).",
+  "x.roleAssigned": "Rol asignado por el cliente: {0}",
+  "x.roleInferred": "Rol deducido por Draftsage (el cliente no lo da): {0}",
+  "x.rivalTip": "Rival de l\xEDnea (deducido)",
+  "x.dmg.ad": "Da\xF1o f\xEDsico",
+  "x.dmg.ap": "Da\xF1o m\xE1gico",
+  "x.dmg.mix": "Da\xF1o mixto",
+  "x.bal": "Da\xF1o de tu equipo: AD {0} \xB7 AP {1}",
+  "x.warn.noAp": "Sin da\xF1o m\xE1gico: pueden apilar armadura",
+  "x.warn.noAd": "Sin da\xF1o f\xEDsico: pueden apilar resistencia m\xE1gica",
+  "x.warn.heavyAd": "Mucho da\xF1o f\xEDsico",
+  "x.warn.heavyAp": "Mucho da\xF1o m\xE1gico",
+  "x.pending": "Recomendaci\xF3n sin aplicar",
+  "x.tipWr": "Win rate {0}% \xB7 Pick {1}%",
+  "x.tipVs": "Contra {0}: {1}% ({2})",
+  "x.top": "Entre las sugerencias de Draftsage",
+  "home.extras": "En las tarjetas y la cuadr\xEDcula",
+  "set.x.roles": "Insignia de rol",
+  "set.x.rival": "Rival de l\xEDnea (\xABVS\xBB)",
+  "set.x.damage": "Tipo de da\xF1o (AD/AP)",
+  "set.x.balance": "Barra de da\xF1o del equipo",
+  "set.x.unapplied": "Aviso \xABsin aplicar\xBB",
+  "set.x.tooltip": "Datos al pasar sobre una ficha",
+  "set.x.highlight": "Resaltar fichas sugeridas",
+  "set.x.rolesBody": "Dorada: asignada. Turquesa: deducida.",
+  "set.x.rivalBody": "Marca al rival que Draftsage usa para tu matchup.",
+  "set.x.damageBody": "Punto rojo (f\xEDsico), azul (m\xE1gico) o mixto.",
+  "set.x.balanceBody": "Reparto AD/AP de tu equipo y avisos de composici\xF3n.",
+  "set.x.unappliedBody": "Punto \xE1mbar en \u26A1 mientras no apliques la recomendaci\xF3n.",
+  "set.x.tooltipBody": "Win rate, pick rate y ventaja contra tu rival.",
+  "set.x.highlightBody": "Marco turquesa en las fichas sugeridas (no oculta ninguna).",
   "web.copied": "No se pudo abrir el navegador. Enlace copiado: {0}",
   "web.failed": "No se pudo abrir el enlace",
   "err.network": "Sin conexi\xF3n con Coachless",
@@ -583,6 +620,43 @@ var en = {
   "nat.picksNone": "No suggestions yet: reveal your opponent or turn on the advisor (Settings \u2192 More)",
   "nat.notInGrid": "Not visible in the grid: scroll or use the search box",
   "nat.launch": "Draftsage settings (Ctrl+Shift+E)",
+  "x.banTip": "Ban rate {0}% (most banned in your lane)",
+  "x.preview": "Would apply: {0} ({1} + {2})",
+  "x.previewSpells": "Spells: {0}",
+  "set.x.banhint": "Suggest bans",
+  "set.x.banhintBody": "On your ban turn, marks the 3 most banned champions of your lane in red. It never bans for you.",
+  "set.x.urgent": "Warn when time runs out",
+  "set.x.urgentBody": "\u26A1 pulses in the last 10 s if you have not applied the recommendation (it applies nothing).",
+  "x.roleAssigned": "Role assigned by the client: {0}",
+  "x.roleInferred": "Role inferred by Draftsage (the client does not provide it): {0}",
+  "x.rivalTip": "Lane opponent (inferred)",
+  "x.dmg.ad": "Physical damage",
+  "x.dmg.ap": "Magic damage",
+  "x.dmg.mix": "Mixed damage",
+  "x.bal": "Your team damage: AD {0} \xB7 AP {1}",
+  "x.warn.noAp": "No magic damage: they can stack armor",
+  "x.warn.noAd": "No physical damage: they can stack magic resist",
+  "x.warn.heavyAd": "Heavy on physical damage",
+  "x.warn.heavyAp": "Heavy on magic damage",
+  "x.pending": "Recommendation not applied",
+  "x.tipWr": "Win rate {0}% \xB7 Pick {1}%",
+  "x.tipVs": "Vs {0}: {1}% ({2})",
+  "x.top": "Among Draftsage suggestions",
+  "home.extras": "On cards and grid",
+  "set.x.roles": "Role badge",
+  "set.x.rival": 'Lane opponent ("VS")',
+  "set.x.damage": "Damage type (AD/AP)",
+  "set.x.balance": "Team damage bar",
+  "set.x.unapplied": '"Not applied" hint',
+  "set.x.tooltip": "Data on tile hover",
+  "set.x.highlight": "Highlight suggested tiles",
+  "set.x.rolesBody": "Gold: assigned. Teal: inferred.",
+  "set.x.rivalBody": "Marks the opponent Draftsage uses for your matchup.",
+  "set.x.damageBody": "Red (physical), blue (magic) or mixed dot.",
+  "set.x.balanceBody": "Your team AD/AP split and composition warnings.",
+  "set.x.unappliedBody": "Amber dot on \u26A1 until you apply the recommendation.",
+  "set.x.tooltipBody": "Win rate, pick rate and edge against your opponent.",
+  "set.x.highlightBody": "Teal frame on suggested tiles (hides none).",
   "web.copied": "Could not open the browser. Link copied: {0}",
   "web.failed": "Could not open the link",
   "err.network": "No connection to Coachless",
@@ -1962,6 +2036,25 @@ function setMenuPrefs(patch) {
   }
   return clean;
 }
+var EXTRAS_KEY = "draftsage/native-extras";
+var EXTRAS_IDS = Object.freeze(["roles", "rival", "damage", "balance", "unapplied", "tooltip", "highlight", "banhint", "urgent"]);
+function getExtrasPrefs() {
+  let saved = {};
+  try {
+    saved = DataStore.get(EXTRAS_KEY, {}) ?? {};
+  } catch {
+  }
+  return Object.fromEntries(EXTRAS_IDS.map((id) => [id, saved[id] !== false]));
+}
+function setExtrasPref(id, on) {
+  if (!EXTRAS_IDS.includes(id)) return getExtrasPrefs();
+  const next = { ...getExtrasPrefs(), [id]: !!on };
+  try {
+    DataStore.set(EXTRAS_KEY, next);
+  } catch {
+  }
+  return next;
+}
 
 // src/shared/logger.js
 var TAG = "[draftsage]";
@@ -2909,7 +3002,13 @@ function openSettings({ applier: applier2, catalog: catalog2, filters, source, o
           render();
         },
         { tip: bans2.isEnabled() ? t("set.clashOn") : t("set.clashOff"), isNew: !seenAtOpen.includes("clash") }
-      )
+      ),
+      heading("target", "home.extras"),
+      ...EXTRAS_IDS.map((id) => trow("x-" + id, "eye", t("set.x." + id), t("set.x." + id + "Body"), getExtrasPrefs()[id], () => {
+        setExtrasPref(id, !getExtrasPrefs()[id]);
+        window.dispatchEvent(new Event("draftsage:prefs"));
+        render();
+      }))
     ];
   };
   const applyTab = () => {
@@ -3236,6 +3335,41 @@ async function lcuGet(path, { timeoutMs = 4e3 } = {}) {
   }
 }
 
+// src/domain/team-balance.js
+function damageKind(raw) {
+  const s = String(raw ?? "").toLowerCase();
+  if (s.includes("physical")) return "ad";
+  if (s.includes("magic")) return "ap";
+  if (s.includes("mixed")) return "mix";
+  return null;
+}
+function damageBalance(kinds) {
+  let ad = 0, ap = 0, known2 = 0;
+  for (const k of kinds ?? []) {
+    if (k === "ad") {
+      ad += 1;
+      known2++;
+    } else if (k === "ap") {
+      ap += 1;
+      known2++;
+    } else if (k === "mix") {
+      ad += 0.5;
+      ap += 0.5;
+      known2++;
+    }
+  }
+  const total = ad + ap;
+  const adShare = total > 0 ? ad / total : null;
+  let warn = null;
+  if (known2 >= 3) {
+    if (ap === 0) warn = "noAp";
+    else if (ad === 0) warn = "noAd";
+    else if (adShare >= 0.8) warn = "heavyAd";
+    else if (adShare <= 0.2) warn = "heavyAp";
+  }
+  return { ad, ap, known: known2, adShare, warn };
+}
+
 // src/infrastructure/lcu/game-data.js
 var norm2 = (s) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
 var plainText = (v) => typeof v === "string" ? v.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim().slice(0, 240) : "";
@@ -3248,6 +3382,8 @@ function createGameData({ lcuGet: lcuGet2 }) {
   const runeTrees = /* @__PURE__ */ new Map();
   let loading = null;
   let loaded = false;
+  const damage = /* @__PURE__ */ new Map();
+  const damagePending = /* @__PURE__ */ new Map();
   const RUNE_RETRY_MS = [1500, 4e3, 8e3];
   const sleep2 = (ms) => new Promise((r) => setTimeout(r, ms));
   async function loadRunes() {
@@ -3304,6 +3440,25 @@ function createGameData({ lcuGet: lcuGet2 }) {
       return ((_a = items.get(id)) == null ? void 0 : _a.boots) === true;
     },
     champion: (id) => champions.get(id) ?? { id, name: "#" + id, icon: null, classes: [] },
+    /** Tipo de daño ya conocido de un campeón ('ad'|'ap'|'mix') o null si aún no se ha cargado o no se sabe. */
+    damageOf: (id) => damage.get(id) ?? null,
+    /** Carga (una vez por campeón) su tipo de daño del cliente: /lol-game-data/assets/v1/champions/{id}.json → tacticalInfo.damageType. Nunca lanza; true si algo nuevo llegó. */
+    async loadDamage(ids) {
+      let added = false;
+      await Promise.all([...new Set(ids)].filter((id) => id > 0 && !damage.has(id)).map((id) => {
+        if (!damagePending.has(id)) damagePending.set(id, lcuGet2(`/lol-game-data/assets/v1/champions/${id}.json`, { timeoutMs: 6e3 }).then((c) => {
+          var _a;
+          const k = damageKind((_a = c == null ? void 0 : c.tacticalInfo) == null ? void 0 : _a.damageType);
+          if (k) {
+            damage.set(id, k);
+            added = true;
+          }
+        }).catch(() => {
+        }).finally(() => damagePending.delete(id)));
+        return damagePending.get(id);
+      }));
+      return added;
+    },
     keystoneTrees: () => keystoneTrees,
     runeTrees: () => runeTrees,
     /** Busca un campeón por nombre o alias (sin tildes ni mayúsculas): nombre exacto, alias exacto y por último prefijo. */
@@ -3865,6 +4020,7 @@ var enemiesKey = (c) => (c.enemies ?? []).map((e) => e.championId).join(",");
 var sameCtx = (a, b) => a === b || !!a && !!b && a.championId === b.championId && a.opponentChampionId === b.opponentChampionId && a.role === b.role && a.lobbyTier === b.lobbyTier && a.mode === b.mode && a.phase === b.phase && enemiesKey(a) === enemiesKey(b) && a.keystoneOverride === b.keystoneOverride && (a.spellOverride ?? []).join() === (b.spellOverride ?? []).join();
 var extrasKey = (c) => [
   c.side ?? "",
+  c.myTurn ?? "",
   (c.bans ?? []).join(","),
   (c.allies ?? []).map((a) => a.championId + ":" + a.position).join(","),
   (c.enemies ?? []).map((e) => e.championId + ":" + (e.position ?? "")).join(",")
@@ -3957,7 +4113,7 @@ function createChampSelectController({ provider, recommend, isLoggedIn: isLogged
     }
     if (gen !== generation) return;
     const b = manualCtx ?? lcuCtx;
-    const fresh = b ? { ...ctx, ...b.side && { side: b.side }, ...b.bans && { bans: b.bans }, ...b.allies && { allies: b.allies } } : ctx;
+    const fresh = b ? { ...ctx, ...b.side && { side: b.side }, ...b.bans && { bans: b.bans }, myTurn: b.myTurn, ...b.allies && { allies: b.allies } } : ctx;
     if (r.ok) setState({ status: "ready", context: fresh, data: r.data, pinned: matchesPin(pin, r.data) });
     else if (r.reason === "aborted") return;
     else setState({ status: "error", context: fresh, reason: r.reason, ...r.source && { source: r.source }, pinned });
@@ -6106,10 +6262,11 @@ var key = (c) => c ? [
   c.side ?? "",
   (c.enemies ?? []).map((e) => e.championId + ":" + e.position).join(","),
   (c.allies ?? []).map((a) => a.championId + ":" + a.position).join(","),
-  (c.bans ?? []).join(",")
+  (c.bans ?? []).join(","),
+  c.myTurn ?? ""
 ].join("|") : "null";
 var revealed = (list) => (list ?? []).filter((p) => p.championId > 0).map((p) => ({ championId: p.championId, position: p.assignedPosition || "" }));
-function createChampSelectProvider({ lcuGet: lcuGet2, activeMs = 1e3, idleMs = 2500, rankTimeoutMs = 3e3, recoverGameContext = null } = {}) {
+function createChampSelectProvider({ lcuGet: lcuGet2, activeMs = 1e3, idleMs = 4e3, rankTimeoutMs = 3e3, recoverGameContext = null } = {}) {
   const subs = /* @__PURE__ */ new Set();
   const rankCache = /* @__PURE__ */ new Map();
   let timer = null;
@@ -6154,6 +6311,8 @@ function createChampSelectProvider({ lcuGet: lcuGet2, activeMs = 1e3, idleMs = 2
     const [lobbyTier, q2] = await Promise.all([lobbyTierOf(session), queueOf()]);
     const side = sideOfTeam(me.team);
     const bans2 = allBans(session);
+    const turn = parseDraftActions(session).turn;
+    const myTurn = turn && turn.isAlly && turn.cellId === session.localPlayerCellId ? turn.type : null;
     return {
       championId,
       ...opponent && { opponentChampionId: opponent },
@@ -6161,6 +6320,7 @@ function createChampSelectProvider({ lcuGet: lcuGet2, activeMs = 1e3, idleMs = 2
       ...lobbyTier && { lobbyTier },
       ...q2 && { mode: q2.mode },
       ...side && { side },
+      ...myTurn && { myTurn },
       bans: bans2,
       enemies: revealed(session.theirTeam),
       allies: revealed((session.myTeam ?? []).filter((p) => p.cellId !== me.cellId)),
@@ -8665,10 +8825,224 @@ async function mountOverlay({ overlay: overlay2, catalog: catalog2, getPrefs, fi
   }, repaint: schedule };
 }
 
+// src/presentation/native-extras.js
+var CSS7 = `
+.summoner-object[data-ds-card]{position:relative}
+.ecx.ecx-x{position:absolute;z-index:5;pointer-events:none;display:flex;gap:4px;align-items:center}
+.ecx-x-role{left:3px;top:2px;font:700 10px/1 sans-serif;letter-spacing:.08em;padding:2px 5px;border-radius:2px;color:#0a1428;background:var(--ds-gold,#c8aa6e)}
+.ecx-x-role[data-src=inferred]{background:var(--ds-teal,#0ac8b9)}
+.ecx-x-dmg{left:26px;top:4px;width:11px;height:11px;border-radius:50%;border:1px solid #0a1428}
+.ecx-x-dmg[data-k=ad]{background:#e84057}.ecx-x-dmg[data-k=ap]{background:#4a8cff}.ecx-x-dmg[data-k=mix]{background:linear-gradient(90deg,#e84057 50%,#4a8cff 50%)}
+.ecx-x-vs{left:50%;top:-9px;transform:translateX(-50%);font:700 10px/1 sans-serif;color:var(--ds-text-hi,#f0e6d2);background:#1e2328;border:1px solid var(--ds-gold,#c8aa6e);padding:1px 6px}
+.summoner-object[data-ds-rival]{box-shadow:inset 0 0 0 2px var(--ds-gold,#c8aa6e),0 0 12px rgba(200,170,110,.6)}
+.ecx.ecx-x-bal{position:fixed;z-index:2147483000;pointer-events:auto;display:block;font:600 11px/1.3 sans-serif;color:var(--ds-text,#f0e6d2);padding:4px 6px;background:rgba(10,20,40,.72);border:1px solid var(--ds-gold-dim,#785a28)}
+.ecx-x-bal .ecx-x-bar{display:flex;height:6px;margin:3px 0 2px;background:#1e2328}
+.ecx-x-bal .ecx-x-bar i{display:block;height:100%}
+.ecx-x-bal .ecx-x-warn{color:var(--ds-amber,#e0a030)}
+.ecx.ecx-x-tip{position:fixed;z-index:2147483200;pointer-events:none;display:block;font:12px/1.35 sans-serif;color:var(--ds-text,#f0e6d2);padding:6px 8px;background:#010a13;border:1px solid var(--ds-gold,#c8aa6e);max-width:230px}
+.ecx-x-tip b{color:var(--ds-text-hi,#f0e6d2)}
+.grid-champion[data-ds-top] .grid-champion-hitbox{box-shadow:inset 0 0 0 2px var(--ds-teal,#0ac8b9)}
+.grid-champion[data-ds-ban] .grid-champion-hitbox{box-shadow:inset 0 0 0 2px #e84057}
+.ecx-ap[data-urgent]{animation:ecx-urgent .7s ease-in-out infinite}
+@keyframes ecx-urgent{0%,100%{box-shadow:0 0 0 rgba(224,160,48,0)}50%{box-shadow:0 0 12px 3px rgba(224,160,48,.9)}}
+.ecx-ap[data-pending]{position:relative}
+.ecx-ap[data-pending]::after{content:"";position:absolute;right:-2px;top:-2px;width:8px;height:8px;border-radius:50%;background:var(--ds-amber,#e0a030);border:1px solid #1a1408}
+`;
+var PARTIES = [["your-party", false], ["enemy-party", true]];
+var cardChampion = (card) => {
+  const p = card.querySelector(".portrait-icon");
+  const m = /champion-icons\/(\d+)/.exec(p ? getComputedStyle(p).backgroundImage : "");
+  return m ? Number(m[1]) : 0;
+};
+function createExtras({ controller: controller2, catalog: catalog2, overlay: overlay2, topIds, isPending, getPrefs, onData, root = document }) {
+  const style = h("style", { "data-ecx": "extras-style" }, CSS7);
+  const bal = h("div", { class: "ecx ecx-x-bal", "data-ecx": "balance" });
+  const tip = h("div", { class: "ecx ecx-x-tip", "data-ecx": "tooltip" });
+  let balSig = "";
+  function clear() {
+    root.querySelectorAll(".ecx-x").forEach((n) => n.remove());
+    root.querySelectorAll("[data-ds-card]").forEach((c) => {
+      c.removeAttribute("data-ds-card");
+      c.removeAttribute("data-ds-rival");
+      c.removeAttribute("data-ds-sig");
+    });
+    root.querySelectorAll("[data-ds-top]").forEach((c) => c.removeAttribute("data-ds-top"));
+    root.querySelectorAll("[data-ds-ban]").forEach((c) => c.removeAttribute("data-ds-ban"));
+    root.querySelectorAll(".ecx-ap[data-urgent]").forEach((c) => c.removeAttribute("data-urgent"));
+    bal.remove();
+    tip.remove();
+    style.remove();
+    balSig = "";
+  }
+  function paintCards(ctx, prefs) {
+    var _a, _b, _c, _d;
+    const ov = (_b = (_a = overlay2 == null ? void 0 : overlay2.getState) == null ? void 0 : _a.call(overlay2)) == null ? void 0 : _b.data;
+    const rival = (ov == null ? void 0 : ov.rival) ?? ctx.opponentChampionId ?? 0;
+    const myRole = ctx.role != null && ctx.role !== ROLE_FILL ? ctx.role : null;
+    const roleOf = new Map((ctx.allies ?? []).map((a) => [a.championId, roleFromPosition(a.position)]));
+    const enemyRole = new Map((ctx.enemies ?? []).filter((e) => e.position).map((e) => [e.championId, roleFromPosition(e.position)]));
+    const picked = [];
+    for (const [cls, enemy] of PARTIES) {
+      for (const card of root.querySelectorAll(`.summoner-array.${cls} .summoner-object`)) {
+        const cid = cardChampion(card);
+        if (!enemy && cid) picked.push(cid);
+        let role = null;
+        let src = "assigned";
+        if (cid) {
+          if (enemy) {
+            role = enemyRole.get(cid) ?? (cid === rival && myRole != null ? myRole : null);
+            src = "inferred";
+          } else role = roleOf.get(cid) ?? (cid === ctx.championId ? myRole : null);
+        }
+        const isRival = enemy && !!cid && cid === rival;
+        const dmg = cid ? ((_c = catalog2.damageOf) == null ? void 0 : _c.call(catalog2, cid)) ?? null : null;
+        const sig = [cid, role, src, isRival, dmg, prefs.roles, prefs.rival, prefs.damage, ((_d = catalog2.isLoaded) == null ? void 0 : _d.call(catalog2)) ?? true].join("|");
+        if (card.dataset.dsSig === sig) continue;
+        card.dataset.dsSig = sig;
+        card.dataset.dsCard = "";
+        card.querySelectorAll(":scope > .ecx-x").forEach((n) => n.remove());
+        if (isRival && prefs.rival) card.dataset.dsRival = "";
+        else card.removeAttribute("data-ds-rival");
+        const kids = [];
+        if (prefs.roles && role != null && role !== ROLE_FILL) kids.push(h("div", { class: "ecx ecx-x ecx-x-role", "data-src": src, "data-ecx": "role", title: t(src === "assigned" ? "x.roleAssigned" : "x.roleInferred", t("role." + role)) }, t("role.s." + role)));
+        if (prefs.damage && dmg) kids.push(h("div", { class: "ecx ecx-x ecx-x-dmg", "data-k": dmg, "data-ecx": "damage", title: t("x.dmg." + dmg) }));
+        if (isRival && prefs.rival) kids.push(h("div", { class: "ecx ecx-x ecx-x-vs", "data-ecx": "rival", title: t("x.rivalTip") }, "VS"));
+        card.append(...kids);
+      }
+    }
+    return picked;
+  }
+  function paintBalance(picked, prefs) {
+    const party = root.querySelector(".summoner-array.your-party");
+    const kinds = picked.map((cid) => {
+      var _a;
+      return ((_a = catalog2.damageOf) == null ? void 0 : _a.call(catalog2, cid)) ?? null;
+    });
+    const b = damageBalance(kinds);
+    if (!prefs.balance || !party || !b.known) {
+      bal.remove();
+      balSig = "";
+      return;
+    }
+    const r = party.getBoundingClientRect();
+    if (r.width < 1) {
+      bal.remove();
+      return;
+    }
+    Object.assign(bal.style, { left: r.left + 8 + "px", top: r.bottom + 6 + "px", width: Math.max(120, r.width - 16) + "px" });
+    const sig = JSON.stringify([b.ad, b.ap, b.warn]);
+    if (sig !== balSig) {
+      balSig = sig;
+      const pct3 = b.adShare == null ? 50 : b.adShare * 100;
+      bal.replaceChildren(...[
+        h("div", null, t("x.bal", String(b.ad), String(b.ap))),
+        h("div", { class: "ecx-x-bar" }, h("i", { style: `width:${pct3}%;background:#e84057` }), h("i", { style: `width:${100 - pct3}%;background:#4a8cff` })),
+        b.warn ? h("div", { class: "ecx-x-warn" }, t("x.warn." + b.warn)) : null
+      ].filter(Boolean));
+    }
+    if (!bal.isConnected) root.body.append(bal);
+  }
+  function paintTop(prefs) {
+    const want = prefs.highlight ? new Set(topIds()) : /* @__PURE__ */ new Set();
+    for (const el of root.querySelectorAll(".grid-champion[data-id]")) {
+      const on = want.has(Number(el.getAttribute("data-id")));
+      if (on !== el.hasAttribute("data-ds-top")) {
+        if (on) el.setAttribute("data-ds-top", "");
+        else el.removeAttribute("data-ds-top");
+      }
+    }
+  }
+  const banIds = (ctx, prefs) => {
+    var _a, _b, _c;
+    if (!prefs.banhint || ctx.myTurn !== "ban") return /* @__PURE__ */ new Set();
+    const rows = Object.entries(((_c = (_b = (_a = overlay2 == null ? void 0 : overlay2.getState) == null ? void 0 : _a.call(overlay2)) == null ? void 0 : _b.data) == null ? void 0 : _c.champions) ?? {}).filter(([cid, c]) => c.br != null && !(ctx.bans ?? []).includes(Number(cid)));
+    return new Set(rows.sort((a, b) => b[1].br - a[1].br).slice(0, 3).map(([cid]) => Number(cid)));
+  };
+  function paintBans(ctx, prefs) {
+    const want = banIds(ctx, prefs);
+    for (const el of root.querySelectorAll(".grid-champion[data-id]")) {
+      const on = want.has(Number(el.getAttribute("data-id")));
+      if (on !== el.hasAttribute("data-ds-ban")) {
+        if (on) el.setAttribute("data-ds-ban", "");
+        else el.removeAttribute("data-ds-ban");
+      }
+    }
+  }
+  function secondsLeft() {
+    const el = root.querySelector(".timer-status .timer");
+    const n = el ? Number(el.getAttribute("data-time")) : NaN;
+    return Number.isFinite(n) && n >= 0 && n <= 120 ? n : null;
+  }
+  function paintUrgent(prefs) {
+    const btn = root.querySelector(".ecx-ap");
+    if (!btn) return;
+    const s = secondsLeft();
+    const on = !!prefs.urgent && isPending() && s != null && s <= 10;
+    if (on !== btn.hasAttribute("data-urgent")) {
+      if (on) btn.setAttribute("data-urgent", "");
+      else btn.removeAttribute("data-urgent");
+    }
+  }
+  let live2 = false;
+  const hideTip = () => tip.remove();
+  function onOver(e) {
+    var _a, _b, _c, _d, _e;
+    const tile = live2 && getPrefs().tooltip ? (_b = (_a = e.target) == null ? void 0 : _a.closest) == null ? void 0 : _b.call(_a, ".grid-champion[data-id]") : null;
+    if (!tile) return hideTip();
+    const cid = Number(tile.getAttribute("data-id"));
+    const ov = (_d = (_c = overlay2 == null ? void 0 : overlay2.getState) == null ? void 0 : _c.call(overlay2)) == null ? void 0 : _d.data;
+    const c = (_e = ov == null ? void 0 : ov.champions) == null ? void 0 : _e[cid];
+    if (!cid || !c || c.wr == null) return hideTip();
+    const rival = ov.rival;
+    const lines = [
+      h("b", null, catalog2.champion(cid).name + (c.grade ? " \xB7 " + c.grade : "")),
+      h("div", null, t("x.tipWr", String(c.wr), c.pr != null ? String(c.pr) : "\u2013"))
+    ];
+    if (rival && c.vs) lines.push(h("div", null, t("x.tipVs", catalog2.champion(rival).name, String(c.vs.wr), c.vs.edge != null ? (c.vs.edge >= 0 ? "+" : "") + c.vs.edge : "\u2013")));
+    if (tile.hasAttribute("data-ds-top")) lines.push(h("div", null, t("x.top")));
+    if (tile.hasAttribute("data-ds-ban") && c.br != null) lines.push(h("div", null, t("x.banTip", String(c.br))));
+    tip.replaceChildren(...lines);
+    const r = tile.getBoundingClientRect();
+    Object.assign(tip.style, { left: Math.min(r.right + 8, innerWidth - 240) + "px", top: Math.max(8, r.top) + "px" });
+    if (!tip.isConnected) root.body.append(tip);
+  }
+  root.body.addEventListener("mouseover", onOver);
+  root.body.addEventListener("mouseleave", hideTip);
+  return {
+    /** Repinta todas las piezas (idempotente). `isLive` = hay selección en curso con el DOM nativo presente. */
+    sync(isLive) {
+      live2 = isLive;
+      const st = controller2.getState();
+      const ctx = st.context;
+      if (!isLive || !ctx || !root.querySelector(".champion-select, .champion-select-main-container")) {
+        if (root.querySelector(".ecx-x,[data-ds-card],[data-ds-top],[data-ds-ban],[data-urgent]") || style.isConnected) clear();
+        return;
+      }
+      const prefs = getPrefs();
+      if (!style.isConnected) root.head.append(style);
+      const picked = paintCards(ctx, prefs) ?? [];
+      const ids = [...new Set([...picked, ...(ctx.enemies ?? []).map((e) => e.championId)].filter(Boolean))];
+      if (catalog2.loadDamage && ids.some((id) => !catalog2.damageOf(id))) catalog2.loadDamage(ids).then((added) => {
+        if (added) onData == null ? void 0 : onData();
+      });
+      paintBalance(picked, prefs);
+      paintTop(prefs);
+      paintBans(ctx, prefs);
+      paintUrgent(prefs);
+      if (!prefs.tooltip) hideTip();
+    },
+    destroy() {
+      root.body.removeEventListener("mouseover", onOver);
+      root.body.removeEventListener("mouseleave", hideTip);
+      clear();
+    }
+  };
+}
+
 // src/presentation/native.js
 var STYLE_ID8 = "draftsage-native-style";
 var MAX_PICKS = 5;
-var CSS7 = `
+var CSS8 = `
 .ecx{box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;vertical-align:middle;font:12px/1.3 sans-serif;color:var(--ds-text);user-select:none;-webkit-app-region:no-drag}
 .ecx *{-webkit-app-region:no-drag;box-sizing:border-box}
 .ecx button{font:inherit;color:inherit;cursor:pointer;padding:0;margin:0}
@@ -8719,7 +9093,7 @@ function ensureStyle7() {
   if (document.getElementById(STYLE_ID8)) return;
   const s = document.createElement("style");
   s.id = STYLE_ID8;
-  s.textContent = CSS7;
+  s.textContent = CSS8;
   document.head.append(s);
 }
 function isShown(el) {
@@ -8794,11 +9168,17 @@ async function mountNative({ panel, controller: controller2, catalog: catalog2, 
   };
   watchAttention(el.launch, needsAttention2);
   const sig = { loadout: "", picks: "" };
+  let extras = null;
   let docked = false;
   let warned = false;
   let timer = 0;
   let popTimer = 0;
   let lastKey = "";
+  function previewOf(d) {
+    const tree = (id) => id ? catalog2.rune(id).name : "";
+    const spells = (d.spells ?? []).map((s) => catalog2.spell(s == null ? void 0 : s.spell).name).filter(Boolean);
+    return [t("x.preview", catalog2.rune(d.keystone.rune).name, tree(d.primaryTree), tree(d.secondaryTree)), spells.length ? t("x.previewSpells", spells.join(" + ")) : ""].filter(Boolean).join("\n");
+  }
   function paintLoadout(st) {
     var _a2, _b, _c, _d, _e;
     const d = st.status === "ready" ? st.data : st.status === "loading" ? st.stale : null;
@@ -8806,7 +9186,7 @@ async function mountNative({ panel, controller: controller2, catalog: catalog2, 
     const state = st.status === "ready" ? "ready" : st.status === "loading" ? d ? "ready" : "loading" : st.status;
     const open = panel.view() === "build";
     const key2 = d ? `${d.keystone.rune}|${d.secondaryTree ?? ""}` : "";
-    const s = JSON.stringify([state, key2, st.status === "loading" && !!d, open, ps.busy, ps.done, ps.failed, (_a2 = st.context) == null ? void 0 : _a2.championId, ((_b = st.context) == null ? void 0 : _b.opponentChampionId) ?? 0, ((_c = catalog2.isLoaded) == null ? void 0 : _c.call(catalog2)) ?? true]);
+    const s = JSON.stringify([state, key2, st.status === "loading" && !!d, open, ps.busy, ps.done, ps.failed, getExtrasPrefs().unapplied, (_a2 = st.context) == null ? void 0 : _a2.championId, ((_b = st.context) == null ? void 0 : _b.opponentChampionId) ?? 0, ((_c = catalog2.isLoaded) == null ? void 0 : _c.call(catalog2)) ?? true]);
     if (s === sig.loadout) return;
     sig.loadout = s;
     const champ = ((_d = st.context) == null ? void 0 : _d.championId) ? catalog2.champion(st.context.championId).name : "";
@@ -8850,12 +9230,14 @@ ${t("panel.retry")}`;
       // el ancla es el contenedor (estable); los botones se regeneran al repintar
     }, face);
     const canApply = !!d && st.status === "ready";
+    const pending = canApply && !ps.busy && !ps.done && getExtrasPrefs().unapplied;
     const apBtn = h("button", {
       type: "button",
       class: "ecx-ap" + (ps.done ? " ecx-done" : ps.failed ? " ecx-fail" : ""),
       "data-ecx": "apply",
+      "data-pending": pending ? "" : null,
       disabled: canApply && !ps.busy ? null : "disabled",
-      title: ps.done ? t("apply.done") : t("apply.all"),
+      title: (ps.done ? t("apply.done") : pending ? t("x.pending") + "\n" + t("apply.all") : t("apply.all")) + (canApply ? "\n" + previewOf(d) : ""),
       onclick: () => panel.apply("all")
     }, ps.busy ? h("span", { class: "ecx-spin" }) : icon(ps.done ? "check" : ps.failed ? "warn" : "bolt", 15));
     el.loadout.replaceChildren(keyBtn, apBtn);
@@ -8937,6 +9319,20 @@ ${t("panel.retry")}`;
     });
     el.picks.replaceChildren(head, ...cells);
   }
+  extras = createExtras({
+    controller: controller2,
+    catalog: catalog2,
+    overlay: overlay2,
+    root,
+    getPrefs: getExtrasPrefs,
+    onData: () => schedule(),
+    topIds: () => picksModel().items.map((i) => i.cid),
+    isPending: () => {
+      const st = controller2.getState();
+      const ps = panel.status();
+      return st.status === "ready" && !ps.busy && !ps.done;
+    }
+  });
   function put(node, anchor) {
     const ok = !!anchor && isShown(anchor.parent);
     if (!ok) {
@@ -8948,6 +9344,7 @@ ${t("panel.retry")}`;
     return true;
   }
   function sync() {
+    var _a2;
     clearTimeout(timer);
     timer = 0;
     const st = controller2.getState();
@@ -8969,12 +9366,13 @@ ${t("panel.retry")}`;
         log.info("interfaz integrada en Champion Select:", [hasLoadout && "barra de runas", hasHeader && "cabecera de la cuadr\xEDcula", hasButtons && "bot\xF3n DS"].filter(Boolean).join(", "));
       } else log.info("interfaz integrada desactivada (panel flotante)");
     }
-    if (live2 && enabled && !on && !warned) {
+    if (live2 && enabled && !on && !warned && ((_a2 = root.querySelector) == null ? void 0 : _a2.call(root, ".champion-select, .champion-select-main-container"))) {
       warned = true;
       log.warn("Champion Select sin puntos de anclaje reconocidos: se usa el panel flotante (draftsage.nativeProbe() muestra qu\xE9 falta)");
     }
     if (hasLoadout) paintLoadout(st);
     if (hasHeader) paintPicks();
+    extras.sync(live2 && enabled && on);
     if (!on) {
       sig.loadout = "";
       sig.picks = "";
@@ -9008,6 +9406,7 @@ ${t("panel.retry")}`;
   return {
     sync,
     destroy() {
+      extras.destroy();
       clearInterval(guard);
       clearTimeout(timer);
       clearTimeout(popTimer);
@@ -9030,7 +9429,7 @@ var ERR_KEY = { "no-tournament": "clash.err.no-tournament", "no-bracket": "clash
 var PART_KEY = { ranks: "clash.part.ranks", scouting: "clash.part.scouting", mastery: "clash.part.mastery", stats: "clash.part.stats" };
 var TAG_KEY = { "one-trick": "clash.tag.one-trick", overlap: "clash.tag.overlap", "high-ban-rate": "clash.tag.high-ban-rate", "low-sample": "clash.tag.low-sample" };
 var REL_KEY = { high: "clash.rel.high", medium: "clash.rel.medium", low: "clash.rel.low" };
-var CSS8 = `
+var CSS9 = `
 .ecc{position:fixed;z-index:2147483000;box-sizing:border-box;width:300px;max-height:calc(100vh - 24px);overflow:auto;background:var(--ds-bg);color:var(--ds-text);border:1px solid var(--ds-gold-dim);box-shadow:0 0 18px #000;font:12px/1.35 sans-serif;user-select:none;-webkit-app-region:no-drag;pointer-events:auto}
 .ecc *{box-sizing:border-box;-webkit-app-region:no-drag}
 .ecc-head{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--ds-border-soft);background:var(--ds-surface)}
@@ -9068,7 +9467,7 @@ function ensureStyle8() {
   if (document.getElementById(STYLE_ID9)) return;
   const s = document.createElement("style");
   s.id = STYLE_ID9;
-  s.textContent = CSS8;
+  s.textContent = CSS9;
   document.head.append(s);
 }
 function rankLabel(rank) {
