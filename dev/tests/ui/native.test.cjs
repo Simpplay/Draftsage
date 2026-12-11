@@ -150,6 +150,45 @@ try {
   await page.evaluate((html) => { document.getElementById('dom-host').remove(); const d = document.createElement('div'); d.id = 'dom-host'; d.insertAdjacentHTML('beforeend', html); document.body.append(d) }, dom)
   await page.waitForSelector('.ecx-key[data-state=ready]', { timeout: 8000 })
   ok(await page.$eval('.ecp-fab', (e) => getComputedStyle(e).display === 'none'), 'al reaparecer el DOM nativo vuelve la integración')
+  // ---- Piezas extra sobre tarjetas y fichas (native-extras.js) ----
+  await page.evaluate(() => {
+    const card = (i, cid) => '<div class="summoner-object slot-id-' + i + '"><div class="portrait-icon" style="background-image:url(/lol-game-data/assets/champion-icons/' + cid + '.png)"></div></div>'
+    const host = document.createElement('div'); host.id = 'cards-host'; host.className = 'champion-select'
+    host.innerHTML = '<div class="summoner-array your-party">' + [[0, 10], [1, 11], [2, 103], [3, 145]].map(([i, c]) => card(i, c)).join('') + '</div><div class="summoner-array enemy-party">' + [[0, 238], [1, 222]].map(([i, c]) => card(i, c)).join('') + '</div>'
+    document.getElementById('dom-host').append(host)
+  })
+  await page.waitForSelector('.ecx-x-role', { timeout: 6000 })
+  const roles = await page.$$eval('.summoner-array.your-party .ecx-x-role', (a) => a.map((e) => e.textContent + ':' + e.dataset.src))
+  ok(roles.length === 4 && roles.every((r) => r.endsWith(':assigned')), 'extras: insignia de rol asignada en las 4 tarjetas aliadas ' + roles)
+  ok(await page.$eval('.summoner-array.enemy-party .summoner-object:nth-child(2)', (e) => e.hasAttribute('data-ds-rival') && !!e.querySelector('.ecx-x-vs')), 'extras: el rival de línea lleva marco y «VS»')
+  ok(await page.$eval('.summoner-array.enemy-party .summoner-object:nth-child(2) .ecx-x-role', (e) => e.dataset.src === 'inferred'), 'extras: el rol del rival se marca como deducido')
+  ok(await page.$eval('.ecx-ap', (e) => !e.hasAttribute('data-pending')), 'extras: con la recomendación ya aplicada, ⚡ no avisa (el aviso sí salió en el cliente real)')
+  await page.evaluate(() => { window.DataStore.set('draftsage/native-extras', { roles: false, rival: false, damage: false, balance: false, unapplied: false, tooltip: false, highlight: false }); window.dispatchEvent(new Event('draftsage:prefs')) })
+  await page.waitForFunction(() => !document.querySelector('.ecx-x-role') && !document.querySelector('[data-ds-rival]') && !document.querySelector('.ecx-ap[data-pending]'), null, { timeout: 4000 })
+  ok(true, 'extras: cada pieza se apaga con su interruptor')
+  await page.evaluate(() => { window.DataStore.remove('draftsage/native-extras'); window.dispatchEvent(new Event('draftsage:prefs')) })
+  await page.waitForSelector('.ecx-x-role', { timeout: 4000 })
+  // En mi turno de ban se marcan los más baneados del meta de mi línea; fuera de él, ninguno.
+  await page.evaluate(() => { window.__lcu.session = { ...window.__lcu.session, actions: [[{ id: 1, actorCellId: 3, type: 'ban', isInProgress: true, completed: false, isAllyAction: true, championId: 0 }]] } })
+  await page.waitForFunction(() => document.querySelectorAll('[data-ds-ban]').length > 0, null, { timeout: 6000 }).catch(() => {})
+  const nBan = await page.$$eval('[data-ds-ban]', (a) => a.length)
+  ok(nBan >= 1 && nBan <= 3, 'extras: en mi turno de ban se sugieren como mucho 3 fichas (' + nBan + ')')
+  await page.evaluate(() => { window.__lcu.session = { ...window.__lcu.session, actions: [] } })
+  await page.waitForFunction(() => document.querySelectorAll('[data-ds-ban]').length === 0, null, { timeout: 6000 })
+  ok(true, 'extras: fuera de mi turno de ban no se sugiere ninguno')
+  ok(await page.$eval('.ecx-ap', (e) => e.title.includes('\n') && !e.hasAttribute('data-urgent')), 'extras: ⚡ muestra una vista previa de lo que aplicaría')
+  await page.evaluate(() => document.getElementById('cards-host').remove())
+  await page.waitForFunction(() => !document.querySelector('.ecx-x'), null, { timeout: 4000 })
+  ok(true, 'extras: al desaparecer las tarjetas no queda ningún resto')
+
+  // Al cancelar, el DOM de Champion Select desaparece antes de que el sondeo avise: no debe salir el aviso de anclas (revisión 2026-12, B1).
+  const avisos = () => logs.filter((l) => l.includes('sin puntos de anclaje')).length
+  const antes = avisos()
+  await page.evaluate(() => document.getElementById('dom-host').replaceChildren())
+  await page.waitForTimeout(700)
+  ok(avisos() === antes, 'sin Champion Select en el DOM no se avisa de anclas ausentes')
+  await page.evaluate((html) => document.getElementById('dom-host').insertAdjacentHTML('beforeend', html), dom)
+  await page.waitForSelector('.ecx-key[data-state=ready]', { timeout: 8000 })
   await champSelect(false)
   await page.waitForFunction(() => !document.querySelector('.ecx'), null, { timeout: 8000 })
   ok(true, 'al terminar la selección se retiran todas las piezas del cliente')

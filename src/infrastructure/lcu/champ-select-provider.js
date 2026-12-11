@@ -18,19 +18,19 @@
 import { log } from '../../shared/logger.js'
 import { lobbyTierFromRaw, rawTierFromLcu, roleFromPosition } from '../../domain/lobby.js'
 import { sideOfTeam } from '../../domain/itero.js'
-import { allBans } from '../../domain/draft-actions.js'
+import { allBans, parseDraftActions } from '../../domain/draft-actions.js'
 
 const GAME_PHASES = new Set(['GameStart', 'InProgress', 'Reconnect'])
 // Todo lo que el consejero de picks necesita ver cambiar: aliados (con su posición), rivales, bans y lado.
 const key = (c) => (c ? [c.phase ?? '', c.championId, c.opponentChampionId ?? 0, c.role, c.lobbyTier ?? 0, c.mode ?? '', c.side ?? '',
-  (c.enemies ?? []).map((e) => e.championId + ':' + e.position).join(','), (c.allies ?? []).map((a) => a.championId + ':' + a.position).join(','), (c.bans ?? []).join(',')].join('|') : 'null')
+  (c.enemies ?? []).map((e) => e.championId + ':' + e.position).join(','), (c.allies ?? []).map((a) => a.championId + ':' + a.position).join(','), (c.bans ?? []).join(','), c.myTurn ?? ''].join('|') : 'null')
 const revealed = (list) => (list ?? []).filter((p) => p.championId > 0).map((p) => ({ championId: p.championId, position: p.assignedPosition || '' }))
 
 /**
  * `recoverGameContext` (opcional): async () => MatchContext | null. Se llama en partida cuando no hay selección previa (el plugin arrancó
  * o el cliente se reinició con la partida en marcha) para reconstruir el contexto con la Live Client Data API (ver application/app.js).
  */
-export function createChampSelectProvider({ lcuGet, activeMs = 1000, idleMs = 2500, rankTimeoutMs = 3000, recoverGameContext = null } = {}) {
+export function createChampSelectProvider({ lcuGet, activeMs = 1000, idleMs = 4000, rankTimeoutMs = 3000, recoverGameContext = null } = {}) {
   const subs = new Set()
   const rankCache = new Map() // puuid -> número crudo | null (sin rango)
   let timer = null
@@ -83,10 +83,13 @@ export function createChampSelectProvider({ lcuGet, activeMs = 1000, idleMs = 25
     const side = sideOfTeam(me.team)
     // En Clash `session.bans` viene vacío: los baneos hechos se leen también de `actions` (domain/draft-actions.js).
     const bans = allBans(session)
+    // Si me toca banear o elegir ahora (solo informativo: lo usan las ayudas visuales de native-extras.js).
+    const turn = parseDraftActions(session).turn
+    const myTurn = turn && turn.isAlly && turn.cellId === session.localPlayerCellId ? turn.type : null
     // enemies = todos los rivales ya revelados (aunque el cliente no informe su posición); allies = tus compañeros.
     return {
       championId, ...(opponent && { opponentChampionId: opponent }), role: roleFromPosition(position), ...(lobbyTier && { lobbyTier }), ...(q && { mode: q.mode }),
-      ...(side && { side }), bans, enemies: revealed(session.theirTeam), allies: revealed((session.myTeam ?? []).filter((p) => p.cellId !== me.cellId)), source: 'lcu',
+      ...(side && { side }), ...(myTurn && { myTurn }), bans, enemies: revealed(session.theirTeam), allies: revealed((session.myTeam ?? []).filter((p) => p.cellId !== me.cellId)), source: 'lcu',
     }
   }
 

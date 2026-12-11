@@ -19,7 +19,8 @@ import { watchAttention } from './components/common.js'
 import { icon } from './icons.js'
 import { pickTip } from './panel.js'
 import { buildSpellPair } from '../domain/configuration.js'
-import { getPanelPrefs } from '../application/preferences.js'
+import { getPanelPrefs, getExtrasPrefs } from '../application/preferences.js'
+import { createExtras } from './native-extras.js'
 import { resolvePerspective } from '../domain/draft-summary.js'
 import { t } from '../shared/i18n.js'
 import { log } from '../shared/logger.js'
@@ -183,11 +184,19 @@ export async function mountNative({ panel, controller, catalog, overlay, advisor
   }
   watchAttention(el.launch, needsAttention) // puntito rojo: hay una actualización lista o falta iniciar sesión
   const sig = { loadout: '', picks: '' }
+  let extras = null // piezas extra sobre tarjetas y fichas (native-extras.js)
   let docked = false
   let warned = false
   let timer = 0
   let popTimer = 0
   let lastKey = ''
+
+  // Qué escribiría ⚡ (vista previa en su tooltip, solo texto): runa clave, árboles y hechizos recomendados.
+  function previewOf(d) {
+    const tree = (id) => (id ? catalog.rune(id).name : '')
+    const spells = (d.spells ?? []).map((s) => catalog.spell(s?.spell).name).filter(Boolean)
+    return [t('x.preview', catalog.rune(d.keystone.rune).name, tree(d.primaryTree), tree(d.secondaryTree)), spells.length ? t('x.previewSpells', spells.join(' + ')) : ''].filter(Boolean).join('\n')
+  }
 
   // ---- Barra de runas y hechizos ----
   function paintLoadout(st) {
@@ -196,7 +205,7 @@ export async function mountNative({ panel, controller, catalog, overlay, advisor
     const state = st.status === 'ready' ? 'ready' : st.status === 'loading' ? (d ? 'ready' : 'loading') : st.status // waiting | needs-login | error
     const open = panel.view() === 'build'
     const key = d ? `${d.keystone.rune}|${d.secondaryTree ?? ''}` : ''
-    const s = JSON.stringify([state, key, st.status === 'loading' && !!d, open, ps.busy, ps.done, ps.failed, st.context?.championId, st.context?.opponentChampionId ?? 0, catalog.isLoaded?.() ?? true])
+    const s = JSON.stringify([state, key, st.status === 'loading' && !!d, open, ps.busy, ps.done, ps.failed, getExtrasPrefs().unapplied, st.context?.championId, st.context?.opponentChampionId ?? 0, catalog.isLoaded?.() ?? true])
     if (s === sig.loadout) return
     sig.loadout = s
 
@@ -223,9 +232,10 @@ export async function mountNative({ panel, controller, catalog, overlay, advisor
       onclick: () => panel.toggle('build', el.loadout), // el ancla es el contenedor (estable); los botones se regeneran al repintar
     }, face)
     const canApply = !!d && st.status === 'ready'
+    const pending = canApply && !ps.busy && !ps.done && getExtrasPrefs().unapplied // recomendación lista y aún sin aplicar
     const apBtn = h('button', {
-      type: 'button', class: 'ecx-ap' + (ps.done ? ' ecx-done' : ps.failed ? ' ecx-fail' : ''), 'data-ecx': 'apply', disabled: canApply && !ps.busy ? null : 'disabled',
-      title: ps.done ? t('apply.done') : t('apply.all'), onclick: () => panel.apply('all'),
+      type: 'button', class: 'ecx-ap' + (ps.done ? ' ecx-done' : ps.failed ? ' ecx-fail' : ''), 'data-ecx': 'apply', 'data-pending': pending ? '' : null, disabled: canApply && !ps.busy ? null : 'disabled',
+      title: (ps.done ? t('apply.done') : pending ? t('x.pending') + '\n' + t('apply.all') : t('apply.all')) + (canApply ? '\n' + previewOf(d) : ''), onclick: () => panel.apply('all'),
     }, ps.busy ? h('span', { class: 'ecx-spin' }) : icon(ps.done ? 'check' : ps.failed ? 'warn' : 'bolt', 15))
     el.loadout.replaceChildren(keyBtn, apBtn)
 
@@ -291,6 +301,12 @@ export async function mountNative({ panel, controller, catalog, overlay, advisor
     el.picks.replaceChildren(head, ...cells)
   }
 
+  extras = createExtras({
+    controller, catalog, overlay, root, getPrefs: getExtrasPrefs, onData: () => schedule(),
+    topIds: () => picksModel().items.map((i) => i.cid),
+    isPending: () => { const st = controller.getState(); const ps = panel.status(); return st.status === 'ready' && !ps.busy && !ps.done },
+  })
+
   // ---- Reconciliación con el DOM del cliente ----
   // Idempotente: (re)inserta cada pieza en su ancla solo si no está ya en su sitio; la quita si el ancla ya no existe o no se ve.
   function put(node, anchor) {
@@ -320,9 +336,11 @@ export async function mountNative({ panel, controller, catalog, overlay, advisor
       if (on) { warned = false; log.info('interfaz integrada en Champion Select:', [hasLoadout && 'barra de runas', hasHeader && 'cabecera de la cuadrícula', hasButtons && 'botón DS'].filter(Boolean).join(', ')) }
       else log.info('interfaz integrada desactivada (panel flotante)')
     }
-    if (live && enabled && !on && !warned) { warned = true; log.warn('Champion Select sin puntos de anclaje reconocidos: se usa el panel flotante (draftsage.nativeProbe() muestra qué falta)') }
+    // Solo si Champion Select existe de verdad en el DOM: al cancelar, `live` sigue activo hasta el siguiente sondeo y el aviso saldría en falso.
+    if (live && enabled && !on && !warned && root.querySelector?.('.champion-select, .champion-select-main-container')) { warned = true; log.warn('Champion Select sin puntos de anclaje reconocidos: se usa el panel flotante (draftsage.nativeProbe() muestra qué falta)') }
     if (hasLoadout) paintLoadout(st)
     if (hasHeader) paintPicks()
+    extras.sync(live && enabled && on) // al final: pinta sobre la barra y la cuadrícula ya repintadas
     if (!on) { sig.loadout = ''; sig.picks = ''; lastKey = '' }
   }
   const schedule = () => { if (!timer) timer = setTimeout(sync, 80) }
@@ -350,7 +368,7 @@ export async function mountNative({ panel, controller, catalog, overlay, advisor
   return {
     sync,
     destroy() {
-      clearInterval(guard); clearTimeout(timer); clearTimeout(popTimer); observer?.disconnect(); offs.forEach((f) => f?.())
+      extras.destroy(); clearInterval(guard); clearTimeout(timer); clearTimeout(popTimer); observer?.disconnect(); offs.forEach((f) => f?.())
       removeEventListener('draftsage:prefs', schedule); removeEventListener('resize', schedule)
       panel.setDocked(false)
       Object.values(el).forEach((n) => n.remove())

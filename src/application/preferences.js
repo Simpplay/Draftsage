@@ -175,3 +175,18 @@ export function setMenuPrefs(patch) {
   try { DataStore.set(MENU_KEY, clean) } catch {}
   return clean
 }
+
+// Piezas nativas extra de Champion Select (presentation/native-extras.js): cada una se activa o apaga por separado. Solo interruptores.
+const EXTRAS_KEY = 'draftsage/native-extras'
+export const EXTRAS_IDS = Object.freeze(['roles', 'rival', 'damage', 'balance', 'unapplied', 'tooltip', 'highlight', 'banhint', 'urgent'])
+export function getExtrasPrefs() {
+  let saved = {}
+  try { saved = DataStore.get(EXTRAS_KEY, {}) ?? {} } catch {}
+  return Object.fromEntries(EXTRAS_IDS.map((id) => [id, saved[id] !== false]))
+}
+export function setExtrasPref(id, on) {
+  if (!EXTRAS_IDS.includes(id)) return getExtrasPrefs()
+  const next = { ...getExtrasPrefs(), [id]: !!on }
+  try { DataStore.set(EXTRAS_KEY, next) } catch {}
+  return next
+}

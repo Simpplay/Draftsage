@@ -1,4 +1,14 @@
-# Draftsage — estado para retomar (2026-12-04)
+# Draftsage — estado para retomar (2026-12-10)
+
+## Revisión contra el cliente real (2026-12-10) — ✅ fases 1–3 · ⏳ fase 4 (integraciones nativas) pendiente
+Informe completo: `docs/REVIEW-2026-12.md`. Primera prueba real con lobbies personalizados + bots (Tournament Draft, flex, Blind Pick, ARAM en solitario).
+- **Confirmado en el cliente real** (antes ❓): anclas del DOM (`nativeProbe` ok), bans leídos de `actions` (en Tournament `session.bans` llega vacío), **Aplicar** (runas + hechizos, verificado, sin tocar otras páginas), **Localizar** (el evento `input` filtra la cuadrícula de Ember), limpieza al salir.
+- **Límites de datos**: `theirTeam[].assignedPosition` siempre vacío → el rival de línea es deducido y puede fallar con flex (M1); ARAM no tiene cuadrícula ni tira (2 cartas), el banquillo/reroll no se leen.
+- **Aplicado en `src/` (falta firmar `dist/`, sin commit)**: B1 aviso falso «sin anclajes» (`native.js`), M3 `idleMs` 2500→4000. M2 (iTero) revisado: ya cacheaba; no era fallo.
+- **Playwright** ahora es devDependency de `dev/`; UI tests: `NODE_PATH=dev/node_modules node dev/tests/ui/<x>.test.cjs` (necesitan `python3` real en el PATH).
+- **Fase 4 implementada** (informe §8): `presentation/native-extras.js` — insignia de rol, «VS», punto AD/AP, barra de daño del equipo, punto «sin aplicar» (en `native.js`), tooltip de ficha, resaltado de fichas; interruptores en Ajustes → Ayudas. 251 unitarias + 288 UI en verde. Pendiente de comprobar con el ratón real: el tooltip de ficha. Pendiente de construir: aviso en temporizador, ban sugerido, vista previa de runas, ARAM. **`src/` cambió → falta firmar `dist/`; sin commit.**
+- **Pruebas**: `dev/tests/champ-select-fixtures.test.mjs` (8, con sesiones reales de `dev/fixtures/champ-select/`); total 248 · `check.mjs` limpio. Fixtures generados con `dev/tools/make-fixture.mjs` (anonimiza UUID/PUUID/ids/nombres/JWT). **No hay `src/` modificado** → no hace falta firmar nada por esto.
+- Notas de la API de lobby (bots, `PATCH actions` con `completed:true`, `cancel-champ-select`): ver §4 del informe. Allowlist del MCP: ninguna línea faltó.
 
 ## Auto-update que sí actualiza + menú en pestañas (2026-12-04) — ✅ probado con el harness · ❓ sin probar en el cliente real · ⏳ falta firmar
 **Por qué «cerrar y abrir» no actualizaba (diagnóstico, sin poder reproducirlo en el cliente):** el updater guardaba la versión descargada en IndexedDB y SOLO la usaba en el SIGUIENTE arranque. F5 sí funcionaba (misma sesión del cliente) y cerrar/abrir no: lo más probable es que el cliente de League vacíe su almacenamiento al cerrarse, así que cada arranque empezaba sin nada guardado, arrancaba el código incluido, descargaba la nueva a los 8 s… y se perdía al cerrar. Además el manifiesto «de la última» solo se pedía a jsDelivr (hasta ~12 h de caché) y solo se comprobaba a los 8 s y cada 6 h. ❓ Si tras esto sigue sin actualizar al cerrar/abrir, pegar los logs `[draftsage]` del arranque (`versión X (remote|packaged)`) y `draftsage.build()`.

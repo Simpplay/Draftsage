@@ -5,6 +5,7 @@
 // Todo es opcional: si algo no carga, la interfaz muestra el id en lugar del nombre.
 
 import { log } from '../../shared/logger.js'
+import { damageKind } from '../../domain/team-balance.js'
 
 const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '')
 
@@ -20,6 +21,8 @@ export function createGameData({ lcuGet }) {
   const runeTrees = new Map()     // id de CUALQUIER runa -> id árbol (las de Lolalytics no siguen la regla «centenas = árbol»)
   let loading = null
   let loaded = false
+  const damage = new Map()        // id de campeón -> 'ad' | 'ap' | 'mix' (solo los que se han pedido)
+  const damagePending = new Map() // id -> promesa en curso (no se repite la petición)
 
   // Las runas (/lol-perks) son la parte más frágil: la lista es grande y el plugin de runas del cliente tarda en estar listo tras el
   // arranque, así que puede dar timeout o HTTP no-OK mientras los hechizos y campeones ya cargan. Se reintenta solo esa parte.
@@ -81,6 +84,17 @@ export function createGameData({ lcuGet }) {
     recipe: (id) => { const i = items.get(id); return i && i.priceTotal != null ? { priceTotal: i.priceTotal, from: i.from } : null },
     isBoots: (id) => items.get(id)?.boots === true,
     champion: (id) => champions.get(id) ?? { id, name: '#' + id, icon: null, classes: [] },
+    /** Tipo de daño ya conocido de un campeón ('ad'|'ap'|'mix') o null si aún no se ha cargado o no se sabe. */
+    damageOf: (id) => damage.get(id) ?? null,
+    /** Carga (una vez por campeón) su tipo de daño del cliente: /lol-game-data/assets/v1/champions/{id}.json → tacticalInfo.damageType. Nunca lanza; true si algo nuevo llegó. */
+    async loadDamage(ids) {
+      let added = false
+      await Promise.all([...new Set(ids)].filter((id) => id > 0 && !damage.has(id)).map((id) => {
+        if (!damagePending.has(id)) damagePending.set(id, lcuGet(`/lol-game-data/assets/v1/champions/${id}.json`, { timeoutMs: 6_000 }).then((c) => { const k = damageKind(c?.tacticalInfo?.damageType); if (k) { damage.set(id, k); added = true } }).catch(() => {}).finally(() => damagePending.delete(id)))
+        return damagePending.get(id)
+      }))
+      return added
+    },
     keystoneTrees: () => keystoneTrees,
     runeTrees: () => runeTrees,
     /** Busca un campeón por nombre o alias (sin tildes ni mayúsculas): nombre exacto, alias exacto y por último prefijo. */

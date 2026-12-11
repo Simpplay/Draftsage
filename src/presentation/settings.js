@@ -11,6 +11,7 @@ import { ensureTheme } from './theme.js'
 import { openDialog, h, notify } from './ui.js'
 import { icon } from './icons.js'
 import { getLang, t } from '../shared/i18n.js'
+import { EXTRAS_IDS, getExtrasPrefs, setExtrasPref } from '../application/preferences.js'
 import { log } from '../shared/logger.js'
 import { MAX_PATCH_RANGE, REGIONS, regionCode, toggleRegion, toggleTier } from '../domain/filters.js'
 import { MASTERY_WEIGHTS } from '../domain/itero.js'
@@ -300,6 +301,8 @@ export function openSettings({ applier, catalog, filters, source, overlay, bans,
       masteryRow, desc('set.d.mastery'),
       trow('clash', 'shield', t('set.clash'), t('helpers.clashBody'), bans.isEnabled(), () => { bans.setEnabled(!bans.isEnabled()); window.dispatchEvent(new Event('draftsage:prefs')); render() },
         { tip: bans.isEnabled() ? t('set.clashOn') : t('set.clashOff'), isNew: !seenAtOpen.includes('clash') }),
+      heading('target', 'home.extras'),
+      ...EXTRAS_IDS.map((id) => trow('x-' + id, 'eye', t('set.x.' + id), t('set.x.' + id + 'Body'), getExtrasPrefs()[id], () => { setExtrasPref(id, !getExtrasPrefs()[id]); window.dispatchEvent(new Event('draftsage:prefs')); render() })),
     ]
   }
 

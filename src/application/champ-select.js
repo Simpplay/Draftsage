@@ -30,7 +30,7 @@ const sameCtx = (a, b) =>
 // Lo que solo mira el consejero de picks (aliados con su posición, bans y lado): si es lo único que cambia se avisa a los suscriptores
 // SIN volver a consultar la recomendación (Coachless/LoLalytics no dependen de ello).
 // También la línea de cada rival (la del cliente o la que eligió el jugador): solo cambia el reparto de rivales, no la recomendación.
-const extrasKey = (c) => [c.side ?? '', (c.bans ?? []).join(','), (c.allies ?? []).map((a) => a.championId + ':' + a.position).join(','),
+const extrasKey = (c) => [c.side ?? '', c.myTurn ?? '', (c.bans ?? []).join(','), (c.allies ?? []).map((a) => a.championId + ':' + a.position).join(','),
   (c.enemies ?? []).map((e) => e.championId + ':' + (e.position ?? '')).join(',')].join('|')
 
 const loadoutKey = (c) => `${c.championId}|${c.role ?? ROLE_FILL}`
@@ -121,7 +121,7 @@ export function createChampSelectController({ provider, recommend, isLoggedIn, h
     if (gen !== generation) return // llegó tarde: el usuario ya cambió de campeón
     // Mientras se consultaba pudo cambiar algo que no reconsulta (un aliado, un ban): el contexto publicado lleva lo último.
     const b = manualCtx ?? lcuCtx
-    const fresh = b ? { ...ctx, ...(b.side && { side: b.side }), ...(b.bans && { bans: b.bans }), ...(b.allies && { allies: b.allies }) } : ctx
+    const fresh = b ? { ...ctx, ...(b.side && { side: b.side }), ...(b.bans && { bans: b.bans }), myTurn: b.myTurn, ...(b.allies && { allies: b.allies }) } : ctx
     if (r.ok) setState({ status: 'ready', context: fresh, data: r.data, pinned: matchesPin(pin, r.data) })
     else if (r.reason === 'aborted') return
     else setState({ status: 'error', context: fresh, reason: r.reason, ...(r.source && { source: r.source }), pinned })

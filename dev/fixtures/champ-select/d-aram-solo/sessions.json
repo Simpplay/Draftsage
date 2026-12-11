@@ -1,0 +1,142 @@
+[
+ {
+  "t": 21344,
+  "phase": "BAN_PICK",
+  "session": {
+   "actions": [
+    [
+     {
+      "actorCellId": 0,
+      "championId": 0,
+      "completed": false,
+      "duration": 0,
+      "id": 0,
+      "isAllyAction": true,
+      "isInProgress": true,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ]
+   ],
+   "allowBattleBoost": true,
+   "allowDuplicatePicks": false,
+   "allowLockedEvents": false,
+   "allowPlayerPickSameChampion": false,
+   "allowRerolling": true,
+   "allowSkinSelection": true,
+   "allowSubsetChampionPicks": true,
+   "bans": {
+    "myTeamBans": [],
+    "numBans": 0,
+    "theirTeamBans": []
+   },
+   "benchChampions": [],
+   "benchEnabled": true,
+   "boostableSkinCount": 1,
+   "chatDetails": "REDACTED",
+   "counter": 2,
+   "disallowBanningTeammateHoveredChampions": true,
+   "gameId": 1768506068,
+   "hasSimultaneousBans": true,
+   "hasSimultaneousPicks": true,
+   "id": "00000000-0000-4000-8000-000000000003",
+   "isCustomGame": true,
+   "isLegacyChampSelect": false,
+   "isSpectating": false,
+   "localPlayerCellId": 0,
+   "lockedEventIndex": -1,
+   "myTeam": [
+    {
+     "assignedPosition": "",
+     "cellId": 0,
+     "championId": 0,
+     "championPickIntent": 0,
+     "gameName": "Jugador Prueba",
+     "internalName": "",
+     "isAutofilled": false,
+     "isHumanoid": false,
+     "nameVisibilityType": "VISIBLE",
+     "obfuscatedPuuid": "",
+     "obfuscatedSummonerId": 0,
+     "pickMode": 0,
+     "pickTurn": 0,
+     "playerAlias": "",
+     "playerType": "",
+     "puuid": "00000000-0000-4000-8000-000000000001",
+     "selectedSkinId": 0,
+     "spell1Id": 4,
+     "spell2Id": 3,
+     "summonerId": 1000000000000001,
+     "tagLine": "TEST",
+     "team": 1,
+     "wardSkinId": -1
+    }
+   ],
+   "pickOrderSwaps": [],
+   "positionSwaps": [],
+   "queueId": 3220,
+   "rerollsRemaining": 0,
+   "showQuitButton": true,
+   "skipChampionSelect": false,
+   "theirTeam": [],
+   "timer": {
+    "adjustedTimeLeftInPhase": 15000,
+    "internalNowInEpochMs": 1796947724516,
+    "isInfinite": false,
+    "phase": "BAN_PICK",
+    "totalTimeInPhase": 15000
+   },
+   "trades": []
+  }
+ },
+ {
+  "t": 33996,
+  "phase": "",
+  "session": {
+   "actions": [],
+   "allowBattleBoost": false,
+   "allowDuplicatePicks": false,
+   "allowLockedEvents": false,
+   "allowPlayerPickSameChampion": false,
+   "allowRerolling": false,
+   "allowSkinSelection": true,
+   "allowSubsetChampionPicks": false,
+   "bans": {
+    "myTeamBans": [],
+    "numBans": 0,
+    "theirTeamBans": []
+   },
+   "benchChampions": [],
+   "benchEnabled": false,
+   "boostableSkinCount": 1,
+   "chatDetails": "REDACTED",
+   "counter": -1,
+   "disallowBanningTeammateHoveredChampions": false,
+   "gameId": 0,
+   "hasSimultaneousBans": false,
+   "hasSimultaneousPicks": false,
+   "id": "",
+   "isCustomGame": false,
+   "isLegacyChampSelect": false,
+   "isSpectating": false,
+   "localPlayerCellId": -1,
+   "lockedEventIndex": -1,
+   "myTeam": [],
+   "pickOrderSwaps": [],
+   "positionSwaps": [],
+   "queueId": 0,
+   "rerollsRemaining": 0,
+   "showQuitButton": false,
+   "skipChampionSelect": false,
+   "theirTeam": [],
+   "timer": {
+    "adjustedTimeLeftInPhase": 0,
+    "internalNowInEpochMs": 0,
+    "isInfinite": false,
+    "phase": "",
+    "totalTimeInPhase": 0
+   },
+   "trades": []
+  }
+ }
+]
